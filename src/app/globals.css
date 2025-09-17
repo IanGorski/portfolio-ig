@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/* Variables base (light) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --card: #f8f8f8;
+  --border: #e2e2e2;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Modo oscuro controlado por clase .dark en <html> */
+.dark {
+  --background: #0b0c0f;
+  --foreground: #ececec;
+  --card: #1c1e23;
+  --border: #32363d;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
+
+@keyframes glowGrad {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.65; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 0.85; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.65; }
+}
+
+.animate-glow-grad {
+  animation: glowGrad 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fadeOutHint {
+  0% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+/* --- Decorativos SVG para BackgroundDecor --- */
+.decor-circuit {
+  stroke-dasharray: 8 5;
+  stroke-dashoffset: 0;
+  opacity: 0.09;
+  animation: dashmove 32s linear infinite;
+  will-change: stroke-dashoffset;
+}
+@keyframes dashmove {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 100; }
+}
+@media (max-width: 900px) {
+  .decor-circuit, .decor-circuit2 { opacity: 0.07; stroke-width: 1; }
+  text { font-size: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decor-circuit, .decor-circuit2 { animation: none !important; }
+}
+.decor-svg-root { min-height: 100vh; min-width: 100vw; }
+
+/* ====== Títulos: Degradado animado (Idea 12) ====== */
+@keyframes gradientShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-animado {
+  background: linear-gradient(90deg,#0ea5e9,#06b6d4,#3b82f6,#6366f1);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gradient-animado { filter: brightness(1.05) saturate(1.05); }
+
+/* Variante cálida */
+.gradient-animado-warm {
+  background: linear-gradient(90deg,#f472b6,#ec4899,#fb923c,#f97316);
+  background-size: 300% 300%;
+  animation: gradientShift 9s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gradient-animado-warm { filter: brightness(1.1) saturate(1.05); }
+
+/* Línea superior para secciones (Idea 9) */
+.section-heading-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.section-heading-line .line-bar {
+  height: 4px;
+  width: 110px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg,#3b82f6,#0ea5e9,#06b6d4);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 2px 6px -1px rgba(0,0,0,0.35), 0 0 14px -2px rgba(14,165,233,0.55);
+}
+.dark .section-heading-line .line-bar { filter: brightness(1.15); }
+
+/* Badge (Idea 14) */
+.category-badge {
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(59,130,246,0.12);
+  color: #3b82f6;
+  display: inline-block;
+  line-height: 1;
+}
+.dark .category-badge { background: rgba(14,165,233,0.15); color: #67e8f9; }

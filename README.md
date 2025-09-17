@@ -1,5 +1,30 @@
 # 📁 Portfolio – Ian Gorski (Next.js + Animaciones + 3D)
 
+[![Deploy en Vercel](https://vercel.com/button)](https://portfolio-ig-two.vercel.app/)
+
+---
+
+## 📝 Reglas para commits
+
+Este proyecto utiliza el estándar **Conventional Commits** para mantener un historial claro y profesional. Ejemplos de mensajes:
+
+- `feat: agrega nueva funcionalidad`
+- `fix: corrige un bug`
+- `docs: actualiza documentación`
+- `style: cambios de formato o estilos`
+- `refactor: refactorización de código`
+- `test: agrega o corrige tests`
+- `chore: tareas de mantenimiento (dependencias, configs)`
+
+**Recomendaciones:**
+- Haz commits pequeños y agrupados por tipo de cambio.
+- Usa el prefijo adecuado y una descripción breve.
+- Si el cambio es mayor, explica en el cuerpo del commit.
+
+Más info: [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)
+# 📁 Portfolio – Ian Gorski (Next.js + Animaciones + 3D)
+
+
 > Portfolio personal construido con Next.js (App Router), Tailwind CSS, animaciones detalladas con Framer Motion y una escena 3D experimental. Incluye internacionalización simple (ES/EN), componentes reutilizables y enfoque modular para iterar rápido.
 
 ---
@@ -123,18 +148,6 @@ Abrir: http://localhost:3000
 
 ---
 
-## 🧪 Posibles mejoras futuras
-
-- Añadir sección de proyectos con filtrado por stack
-- Modo Print / PDF export (CV dinámico)
-- Integrar MDX para contenido (blog / notas técnicas)
-- Dark mode persistente vía `localStorage`
-- Lazy load de escena 3D sólo en desktop
-- Tests de snapshot para componentes animados
-- Optimizaciones de accesibilidad (`prefers-reduced-motion`)
-
----
-
 ## ♿ Accesibilidad
 - Contraste controlado en texto principal
 - Animaciones moderadas y desacopladas (sin bloquear interacción)
@@ -151,15 +164,6 @@ Uso personal / educativo. Puedes forkar y adaptar libremente. Si reutilizas gran
 ## 🙏 Agradecimientos
 - Inspiración visual: portfolios modernos con micro‑interacciones
 - Comunidades OSS (Next.js, Tailwind, Framer Motion)
-
----
-
-## 🚀 Próximos pasos sugeridos
-1. Agregar sección “Proyectos” con cards animadas y tags filtrables
-2. Publicar en Vercel con preview deployments
-3. Añadir meta tags OG y SEO básico (favicon, social cards)
-4. Añadir formulario de contacto real (API route + servicio email)
-5. Implementar analítica ligera (umami / plausible)
 
 ---
 

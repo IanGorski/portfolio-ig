@@ -34,29 +34,48 @@ export default function LogoAnimated(){
           </linearGradient>
         </defs>
   <circle cx="55" cy="55" r="52" stroke="url(#grad)" strokeWidth="2" opacity="0.35" />
-        <g ref={groupRef}>
-          {/* I (recentrada) */}
-          <path data-animate="true" d="M35 25 L35 75" stroke="url(#grad)" strokeWidth="5" strokeLinecap="round" />
-          {/* G clásica: arco casi completo con gap derecho */}
-          <path
-            data-animate="true"
-            d="M92 43 A18 18 0 1 1 92 67"
-            stroke="url(#grad)"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="transparent"
-          />
-          {/* Barra interna horizontal (definiendo la G) */}
-          <path
-            data-animate="true"
-            d="M92 55 H78"
-            stroke="url(#grad)"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="transparent"
-          />
+        <g>
+          {/* Animación escalonada, rebote y gradiente animado */}
+          <style>{`
+            .logo-ig-i {
+              opacity: 0;
+              transform: scale(0.7) translateY(20px);
+              filter: drop-shadow(0 0 8px #5fb3ff88);
+              animation: logoIGFadeInI 1s cubic-bezier(.5,1.5,.5,1) 0.2s forwards;
+            }
+            .logo-ig-g {
+              opacity: 0;
+              transform: scale(0.7) translateY(20px);
+              filter: drop-shadow(0 0 8px #ff4fa388);
+              animation: logoIGFadeInG 1s cubic-bezier(.5,1.5,.5,1) 0.7s forwards;
+            }
+            @keyframes logoIGFadeInI {
+              60% { transform: scale(1.15) translateY(-6px); }
+              80% { transform: scale(0.95) translateY(2px); }
+              100% { opacity: 1; transform: scale(1) translateY(0); }
+            }
+            @keyframes logoIGFadeInG {
+              60% { transform: scale(1.15) translateY(-6px); }
+              80% { transform: scale(0.95) translateY(2px); }
+              100% { opacity: 1; transform: scale(1) translateY(0); }
+            }
+            .logo-ig-gradient {
+              animation: gradMove 3s linear infinite alternate;
+            }
+            @keyframes gradMove {
+              0% { stop-color: #5fb3ff; }
+              50% { stop-color: #ff4fa3; }
+              100% { stop-color: #5fb3ff; }
+            }
+          `}</style>
+          <text x="60" y="72" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontWeight="bold" fontSize="40" letterSpacing="2" fill="url(#grad)" className="logo-ig-i">I G</text>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" className="logo-ig-gradient" />
+              <stop offset="55%" stopColor="#7a5bff" />
+              <stop offset="100%" className="logo-ig-gradient" />
+            </linearGradient>
+          </defs>
         </g>
       </svg>
     </div>

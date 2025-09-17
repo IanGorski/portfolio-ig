@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📁 Portfolio – Ian Gorski (Next.js + Animaciones + 3D)
 
-## Getting Started
+> Portfolio personal construido con Next.js (App Router), Tailwind CSS, animaciones detalladas con Framer Motion y una escena 3D experimental. Incluye internacionalización simple (ES/EN), componentes reutilizables y enfoque modular para iterar rápido.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Características principales
+
+- Diseño responsivo optimizado (grid adaptativo de habilidades, layout fluido)
+- Animaciones micro‑interactivas (hover 3D tilt, stagger por carácter, badges dinámicos)
+- Componentización escalable (`SectionHeading`, tarjetas de categorías, escena 3D)
+- Modo oscuro listo mediante clases + tokens CSS
+- Internacionalización básica (ES / EN) vía contexto
+- Tipografía y tratamiento visual consistente (línea superior, degradados opcionales, sombras controladas)
+- Preparado para extender con proyectos, blog o experiencias interactivas
+- Código tipado (TypeScript) y limpio para futuras ampliaciones
+- Separación clara de estilos globales y utilidades visuales reutilizables
+
+---
+
+## 🗂 Estructura del proyecto
+
+```
+portfolio-ig/
+├─ public/
+│  ├─ assets (svgs, íconos)
+├─ src/
+│  ├─ app/
+│  │  ├─ layout.tsx        # Layout raíz (tema, fuentes, metadatos)
+│  │  ├─ page.tsx          # Página principal (Home)
+│  │  ├─ globals.css       # Estilos globales + utilidades personalizadas
+│  ├─ components/
+│  │  ├─ Hero.tsx          # Sección inicial (headline + subtítulo animado)
+│  │  ├─ Sections.tsx      # Contenedor de secciones (presentación, skills, contacto)
+│  │  ├─ SectionHeading.tsx# Encabezado reutilizable (animación + variantes)
+│  │  ├─ Scene3D.tsx       # Ejemplo de integración gráfica / decorativa
+│  │  ├─ CanvasParticles.tsx / LogoAnimated.tsx / SpringDemo.tsx (si aplica)
+│  │  ├─ ...               # Más componentes visuales
+│  ├─ context/
+│  │  └─ LanguageContext   # Cambio ES/EN
+│  └─ (futuro) modules/    # Espacio para lógica de dominio
+├─ eslint.config.mjs
+├─ tsconfig.json
+├─ next.config.ts
+├─ package.json
+└─ README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔧 Lógica y patrones clave
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Animaciones por carácter
+El título y subtítulos se dividen en caracteres para aplicar `staggerChildren` y reforzar la atención visual sin saturar.
 
-## Learn More
+### 2. Tarjetas con interacción 3D
+Movimiento ligero basado en posición del cursor (`transform: rotateX/rotateY`) + elevación controlada para sensación táctil.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Componente `SectionHeading`
+Centraliza: degradados opcionales, línea superior, badge (eliminado para simplicidad), alineación y animación.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Internacionalización ligera
+Contexto React envuelve el árbol; se podría sustituir por una solución más robusta (p.ej. next-intl) si escala.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 5. Diseño escalable
+Las secciones están desacopladas: se pueden añadir nuevas (Proyectos, Blog, Experimentos) sin romper la estructura base.
 
-## Deploy on Vercel
+### 6. Tokens y utilidades CSS
+Clases como `.gradient-animado`, `.gradient-animado-warm`, `.section-heading-line`, `.line-bar` permiten consistencia visual.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠 Tecnologías utilizadas
+
+| Área | Tecnología |
+|------|------------|
+| Framework | Next.js (App Router) |
+| Lenguaje | TypeScript |
+| Estilos | Tailwind CSS + utilidades personalizadas |
+| Animaciones | Framer Motion |
+| 3D / Canvas (opcional) | Scene decorativa / Partículas |
+| Fuente / Visual | Geist / Sistema |
+| Gestión lenguaje | Context API |
+
+---
+
+## 🚀 Inicio rápido
+
+```bash
+# Instalar dependencias
+npm install
+
+# Desarrollo
+npm run dev
+
+# Lint (si configurado para CI)
+
+```
+Abrir: http://localhost:3000
+
+---
+
+## 📂 Scripts (package.json)
+
+| Script | Descripción |
+|--------|------------|
+| dev | Arranca servidor de desarrollo |
+| build | Genera build de producción |
+| start | Sirve la build (si se configura) |
+| lint | Ejecuta ESLint |
+
+---
+
+## 🎨 Personalización rápida
+
+| Elemento | Cómo modificar |
+|----------|----------------|
+| Colores degradados | Editar `.gradient-animado*` en `globals.css` |
+| Animación tilt tarjeta | Funciones `handleMove / handleLeave` en `Sections.tsx` |
+| Velocidad animaciones | Ajustar `stiffness / damping / delay` en Framer Motion |
+| Columnas de skills | Cambiar clases `grid-cols-*` en la sección skills |
+| Idiomas | Extender objeto en `LanguageContext` |
+
+---
+
+## 🧪 Posibles mejoras futuras
+
+- Añadir sección de proyectos con filtrado por stack
+- Modo Print / PDF export (CV dinámico)
+- Integrar MDX para contenido (blog / notas técnicas)
+- Dark mode persistente vía `localStorage`
+- Lazy load de escena 3D sólo en desktop
+- Tests de snapshot para componentes animados
+- Optimizaciones de accesibilidad (`prefers-reduced-motion`)
+
+---
+
+## ♿ Accesibilidad
+- Contraste controlado en texto principal
+- Animaciones moderadas y desacopladas (sin bloquear interacción)
+- Estructura semántica: headings jerárquicos / roles adecuados
+- Fácil de extender con atributos ARIA adicionales
+
+---
+
+## 📄 Licencia
+Uso personal / educativo. Puedes forkar y adaptar libremente. Si reutilizas gran parte del diseño, agradecer mención.
+
+---
+
+## 🙏 Agradecimientos
+- Inspiración visual: portfolios modernos con micro‑interacciones
+- Comunidades OSS (Next.js, Tailwind, Framer Motion)
+
+---
+
+## 🚀 Próximos pasos sugeridos
+1. Agregar sección “Proyectos” con cards animadas y tags filtrables
+2. Publicar en Vercel con preview deployments
+3. Añadir meta tags OG y SEO básico (favicon, social cards)
+4. Añadir formulario de contacto real (API route + servicio email)
+5. Implementar analítica ligera (umami / plausible)
+
+---
+
+## Contacto
+Si querés colaborar o dar feedback:
+- GitHub: https://github.com/IanGorski
+- (Agregar LinkedIn / email cuando esté listo)
+
+---
+
+> Feedback bienvenido. Iteraciones futuras apuntarán a añadir contenido real y casos prácticos.

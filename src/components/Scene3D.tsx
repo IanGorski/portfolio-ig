@@ -54,7 +54,7 @@ export function Scene3D() {
     return ()=> clearTimeout(id);
   },[]);
   return (
-    <div className="w-full relative group h-[55vh] min-h-[420px] max-h-[560px]"
+    <div className="w-full relative group h-[52vh] xxs:h-[48vh] min-h-[360px] xxs:min-h-[320px] md:min-h-[420px] max-h-[560px]"
       onMouseEnter={()=> setHover(true)}
       onMouseLeave={()=> setHover(false)}
       onPointerDown={()=> setShowHint(false)}

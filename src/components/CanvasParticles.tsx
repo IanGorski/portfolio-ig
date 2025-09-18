@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 
 interface Particle { x:number; y:number; vx:number; vy:number; size:number; }
 
-const PARTICLE_COUNT = 90;
+const BASE_PARTICLES = 90;
 const SPEED = 0.25;
 const LINK_DIST = 140;
 
@@ -26,8 +26,11 @@ export default function CanvasParticles() {
     resize();
     window.addEventListener('resize', resize);
 
-    // init particles
-    particlesRef.current = Array.from({length: PARTICLE_COUNT}, () => ({
+    // init particles (menos partículas en móvil o DPR alto)
+    const dpr = window.devicePixelRatio || 1;
+    const small = window.innerWidth < 380;
+    const count = Math.max(40, Math.round(BASE_PARTICLES * (small ? 0.6 : 1) * (dpr > 2 ? 0.7 : 1)));
+    particlesRef.current = Array.from({length: count}, () => ({
       x: Math.random()*canvas.width,
       y: Math.random()*canvas.height,
       vx: (Math.random()-0.5)*SPEED,
@@ -109,7 +112,7 @@ export default function CanvasParticles() {
   return (
     <canvas
       ref={ref}
-      className="fixed inset-0 -z-10 opacity-70 [mask-image:radial-gradient(circle_at_center,rgba(0,0,0,.9),rgba(0,0,0,0.3))]"
+      className="fixed inset-0 -z-10 opacity-60 xxs:opacity-50 [mask-image:radial-gradient(circle_at_center,rgba(0,0,0,.9),rgba(0,0,0,0.3))]"
       aria-hidden="true"
     />
   );

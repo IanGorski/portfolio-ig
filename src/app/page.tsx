@@ -6,12 +6,12 @@ import LogoAnimated from '@/components/LogoAnimated';
 
 export default function HomePage() {
   return (
-    <main className="relative">
-  <div id="hero" className="flex flex-col items-center pt-20 gap-6">
+    <main className="relative w-full overflow-x-hidden">
+      <div id="hero" className="flex flex-col items-center pt-16 xxs:pt-14 gap-5 xxs:gap-4 px-4 w-full">
         <LogoAnimated />
         {/* Showcase de variantes de la G eliminado por solicitud del usuario */}
       </div>
-      <section id="about">
+      <section id="about" className="section">
         <Hero />
         <SpringDemo />
         <Sections />

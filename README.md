@@ -4,42 +4,15 @@
 
 ---
 
-## 📝 Reglas para commits
+## ✨ Mejoras recientes
 
-Este proyecto utiliza el estándar **Conventional Commits** para mantener un historial claro y profesional. Ejemplos de mensajes:
-
-- `feat: agrega nueva funcionalidad`
-- `fix: corrige un bug`
-- `docs: actualiza documentación`
-- `style: cambios de formato o estilos`
-- `refactor: refactorización de código`
-- `test: agrega o corrige tests`
-- `chore: tareas de mantenimiento (dependencias, configs)`
-
-**Recomendaciones:**
-- Haz commits pequeños y agrupados por tipo de cambio.
-- Usa el prefijo adecuado y una descripción breve.
-- Si el cambio es mayor, explica en el cuerpo del commit.
-
-Más info: [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)
-# 📁 Portfolio – Ian Gorski (Next.js + Animaciones + 3D)
-
-
-> Portfolio personal construido con Next.js (App Router), Tailwind CSS, animaciones detalladas con Framer Motion y una escena 3D experimental. Incluye internacionalización simple (ES/EN), componentes reutilizables y enfoque modular para iterar rápido.
-
----
-
-## ✨ Características principales
-
-- Diseño responsivo optimizado (grid adaptativo de habilidades, layout fluido)
-- Animaciones micro‑interactivas (hover 3D tilt, stagger por carácter, badges dinámicos)
-- Componentización escalable (`SectionHeading`, tarjetas de categorías, escena 3D)
-- Modo oscuro listo mediante clases + tokens CSS
-- Internacionalización básica (ES / EN) vía contexto
-- Tipografía y tratamiento visual consistente (línea superior, degradados opcionales, sombras controladas)
-- Preparado para extender con proyectos, blog o experiencias interactivas
-- Código tipado (TypeScript) y limpio para futuras ampliaciones
-- Separación clara de estilos globales y utilidades visuales reutilizables
+- Responsive global: breakpoints xxs/xs/md, paddings adaptativos, overflow-x hidden, grillas y cards optimizadas para móviles/tablets/desktop.
+- Panel de categorías animado en Skills: dropdown con animación slide/fade en móviles y tablets, chips visibles solo en desktop.
+- Menú móvil en NavBar con mounted state para evitar errores de hydration.
+- Animaciones micro-interactivas: tilt 3D en cards, stagger por carácter, badges dinámicos.
+- Escena 3D react-three-fiber con altura y detalle adaptativos.
+- Partículas canvas con densidad y opacidad ajustadas según dispositivo.
+- Tailwind config con breakpoints personalizados (xxs, xs).
 
 ---
 
@@ -73,25 +46,17 @@ portfolio-ig/
 
 ---
 
-## 🔧 Lógica y patrones clave
+## 🚀 Instalación y desarrollo
 
-### 1. Animaciones por carácter
-El título y subtítulos se dividen en caracteres para aplicar `staggerChildren` y reforzar la atención visual sin saturar.
+```bash
+# Instalar dependencias
+npm install
 
-### 2. Tarjetas con interacción 3D
-Movimiento ligero basado en posición del cursor (`transform: rotateX/rotateY`) + elevación controlada para sensación táctil.
+# Desarrollo
+npm run dev
+```
 
-### 3. Componente `SectionHeading`
-Centraliza: degradados opcionales, línea superior, badge (eliminado para simplicidad), alineación y animación.
-
-### 4. Internacionalización ligera
-Contexto React envuelve el árbol; se podría sustituir por una solución más robusta (p.ej. next-intl) si escala.
-
-### 5. Diseño escalable
-Las secciones están desacopladas: se pueden añadir nuevas (Proyectos, Blog, Experimentos) sin romper la estructura base.
-
-### 6. Tokens y utilidades CSS
-Clases como `.gradient-animado`, `.gradient-animado-warm`, `.section-heading-line`, `.line-bar` permiten consistencia visual.
+Abre: http://localhost:3000
 
 ---
 
@@ -103,36 +68,9 @@ Clases como `.gradient-animado`, `.gradient-animado-warm`, `.section-heading-lin
 | Lenguaje | TypeScript |
 | Estilos | Tailwind CSS + utilidades personalizadas |
 | Animaciones | Framer Motion |
-| 3D / Canvas (opcional) | Scene decorativa / Partículas |
+| 3D / Canvas | react-three-fiber, drei, canvas |
 | Fuente / Visual | Geist / Sistema |
 | Gestión lenguaje | Context API |
-
----
-
-## 🚀 Inicio rápido
-
-```bash
-# Instalar dependencias
-npm install
-
-# Desarrollo
-npm run dev
-
-# Lint (si configurado para CI)
-
-```
-Abrir: http://localhost:3000
-
----
-
-## 📂 Scripts (package.json)
-
-| Script | Descripción |
-|--------|------------|
-| dev | Arranca servidor de desarrollo |
-| build | Genera build de producción |
-| start | Sirve la build (si se configura) |
-| lint | Ejecuta ESLint |
 
 ---
 
@@ -145,6 +83,15 @@ Abrir: http://localhost:3000
 | Velocidad animaciones | Ajustar `stiffness / damping / delay` en Framer Motion |
 | Columnas de skills | Cambiar clases `grid-cols-*` en la sección skills |
 | Idiomas | Extender objeto en `LanguageContext` |
+
+---
+
+## 📦 Despliegue en Vercel
+
+1. Haz push a tu repositorio en GitHub.
+2. Ve a [vercel.com](https://vercel.com/) y conecta el repo.
+3. Vercel detecta Next.js automáticamente y despliega.
+4. Si tienes lockfiles duplicados, elimina el que no corresponda para evitar warnings.
 
 ---
 

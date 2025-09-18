@@ -1,6 +1,6 @@
 "use client";
 import { Scene3D } from '@/components/Scene3D';
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from './SectionHeading';
 import { useState } from "react";
 import { useLanguage } from '@/context/LanguageContext';
@@ -61,22 +61,66 @@ function SkillsSection() {
       { title: 'Other', items: ['Interface design', 'Animations', 'Session management', 'Robust authentication'] }
     ];
   const [selected, setSelected] = useState('Todas');
+  const [mobileOpen, setMobileOpen] = useState(false);
   const tabNames = ['Todas', ...categories.map(c => c.title)];
   return (
-    <section id="skills" className="section flex justify-center items-center min-h-screen">
-      <div className="max-w-4xl mx-auto w-full px-6 md:px-10">
-  <SectionHeading text={title} tag="h2" withLine className="text-4xl" />
-        <div className="flex flex-wrap gap-2 mb-8">
-          {tabNames.map(tab => (
-            <button
-              key={tab}
-              type="button"
-              onClick={()=> setSelected(tab)}
-              className={`px-3 py-1 rounded-full font-medium text-sm transition-colors border focus:outline-none focus:ring-2 focus:ring-blue-400/60 ${selected===tab ? 'bg-blue-500/80 text-white border-blue-500 shadow' : 'bg-zinc-100/70 dark:bg-zinc-800/60 text-gray-700 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700'}`}
-            >{tab}</button>
-          ))}
+    <section id="skills" className="section flex justify-center items-center py-10 xxs:py-8">
+      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 md:px-10">
+        <SectionHeading text={title} tag="h2" withLine className="text-3xl sm:text-4xl" />
+        {/* Botón de categorías para móviles/tablets */}
+        <div className="md:hidden mb-6">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(o => !o)}
+            className="w-full inline-flex items-center justify-between rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/70 px-3 py-2 text-sm font-medium text-gray-800 dark:text-zinc-200 shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <span>{language === 'es' ? 'Categorías' : 'Categories'}: {selected}</span>
+            <span aria-hidden>▾</span>
+          </button>
+            <AnimatePresence>
+              {mobileOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className="mt-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur p-2 max-h-64 overflow-y-auto shadow-lg"
+                  style={{ originY: 0 }}
+                >
+                  <div className="grid grid-cols-1 gap-2">
+                    {tabNames.map(tab => (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => { setSelected(tab); setMobileOpen(false); }}
+                        className={`w-full text-left px-3 py-2 rounded-md border transition-colors text-[13px] ${selected===tab ? 'bg-blue-600 text-white border-blue-600' : 'bg-zinc-100/70 dark:bg-zinc-800/60 text-gray-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200/70 dark:hover:bg-zinc-700/60'}`}
+                      >
+                        {tab}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-10 items-stretch w-full justify-items-center">
+
+        {/* Chips/grilla desde md+ */}
+        <div className="hidden md:grid md:grid-cols-4 gap-4 mb-8">
+          {tabNames.map(tab => {
+            const isActive = selected === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={()=> setSelected(tab)}
+                className={`inline-flex items-center justify-center w-full rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400/60 ${isActive ? 'bg-blue-600 text-white border-blue-600 shadow' : 'bg-zinc-100/70 dark:bg-zinc-800/60 text-gray-700 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700'}`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+        </div>
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-6 sm:gap-y-10 items-stretch w-full justify-items-stretch">
         {(selected==='Todas' ? categories : categories.filter(c => c.title===selected)).map((cat, idx) => {
           const Icon = () => {
             switch(cat.title.toLowerCase()) {
@@ -124,22 +168,22 @@ function SkillsSection() {
               tabIndex={0}
               onFocus={(e)=>{ e.currentTarget.classList.add('ring-2','ring-blue-500/50','scale-[1.015]','shadow-xl'); }}
               onBlur={(e)=>{ e.currentTarget.classList.remove('ring-2','ring-blue-500/50','scale-[1.015]','shadow-xl'); }}
-              className="relative bg-white/80 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg p-5 flex flex-col items-start hover:shadow-xl transition-all duration-300 cursor-pointer backdrop-blur outline-none will-change-transform focus:shadow-xl"
+              className="relative bg-white/80 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg p-4 sm:p-5 flex flex-col items-start hover:shadow-xl transition-all duration-300 cursor-pointer backdrop-blur outline-none will-change-transform focus:shadow-xl"
               style={{ transformStyle: 'preserve-3d' }}
               initial={{ opacity: 0, y: 40, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28, delay: idx * 0.07 }}
-              onMouseMove={handleMove}
+              onMouseMove={(e)=>{ if(window.innerWidth >= 640) handleMove(e); }}
               onMouseLeave={handleLeave}
             >
               <div className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-gradient-to-r from-blue-500/70 via-sky-400/70 to-cyan-400/70 dark:from-blue-400/60 dark:via-sky-300/60 dark:to-cyan-300/60 opacity-60 group-hover:opacity-100 transition-opacity"></div>
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                 <Icon />
-                <span className="text-lg font-bold text-gray-900 dark:text-zinc-100 tracking-tight">{cat.title}</span>
+                <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-zinc-100 tracking-tight">{cat.title}</span>
               </div>
               <motion.div
-                className="flex flex-wrap gap-2 mt-2"
+                className="flex flex-wrap gap-1.5 sm:gap-2 mt-1.5 sm:mt-2"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.4 }}
@@ -157,7 +201,7 @@ function SkillsSection() {
                     }}
                     whileHover={{ scale: 1.06 }}
                     whileTap={{ scale: 0.92 }}
-                    className="px-2.5 py-1 rounded-full text-[12.5px] font-medium bg-gradient-to-br from-zinc-100/70 to-white/60 dark:from-zinc-800/60 dark:to-zinc-800/30 border border-zinc-200/70 dark:border-zinc-700/60 text-gray-700 dark:text-zinc-200 shadow-sm hover:shadow transition-colors xs:text-[11.5px] xs:px-2 xs:py-0.5"
+                    className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-medium bg-gradient-to-br from-zinc-100/70 to-white/60 dark:from-zinc-800/60 dark:to-zinc-800/30 border border-zinc-200/70 dark:border-zinc-700/60 text-gray-700 dark:text-zinc-200 shadow-sm hover:shadow transition-colors"
                   >
                     {item}
                   </motion.span>
@@ -223,14 +267,15 @@ function ContactSection() {
 export default function Sections() {
   return (
     <>
-      <div className="flex flex-col gap-16 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
+      <div className="flex flex-col gap-12 xxs:gap-10 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
         <PresentationSection />
       </div>
-      <section id="projects" className="section w-screen relative left-1/2 right-1/2 -mx-[50vw] px-0">
-    
-        <Scene3D />
+      <section id="projects" className="section px-0">
+        <div className="w-full">
+          <Scene3D />
+        </div>
       </section>
-      <div className="flex flex-col gap-16 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
+      <div className="flex flex-col gap-12 xxs:gap-10 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
         <SkillsSection />
         <ContactSection />
       </div>

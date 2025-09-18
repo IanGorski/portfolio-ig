@@ -6,7 +6,12 @@ const config = {
     './public/**/*.{svg,png,js}'
   ],
   theme: {
-    extend: {}
+    extend: {
+      screens: {
+        xxs: '300px', // 300px - teléfonos muy pequeños
+        xs: '360px',  // 360px - teléfonos comunes
+      },
+    }
   },
   plugins: []
 };

@@ -9,7 +9,6 @@ export default function HomePage() {
     <main className="relative w-full overflow-x-hidden">
       <div id="hero" className="flex flex-col items-center pt-16 xxs:pt-14 gap-5 xxs:gap-4 px-4 w-full">
         <LogoAnimated />
-        {/* Showcase de variantes de la G eliminado por solicitud del usuario */}
       </div>
       <section id="about" className="section">
         <Hero />

@@ -6,13 +6,13 @@ export type SectionHeadingProps = {
   text: string;
   tag?: 'h1' | 'h2' | 'h3';
   splitByChar?: boolean;
-  withLine?: boolean; // línea superior estilo Idea 9
+  withLine?: boolean; 
   gradient?: 'none' | 'cool' | 'warm';
   className?: string;
-  asSpanClassName?: string; // clases extra para cada span
+  asSpanClassName?: string; 
   delayChildren?: number;
   stagger?: number;
-  badge?: string; // texto opcional encima (Idea 14)
+  badge?: string;
   align?: 'left' | 'center';
 };
 

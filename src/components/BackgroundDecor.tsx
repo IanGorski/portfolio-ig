@@ -1,10 +1,6 @@
 "use client";
 import React from "react";
 
-/**
- * SVG decorativo: íconos de código y rutas tipo circuito, animación stroke-dashoffset lenta.
- * Componente limpiado de duplicados y marcado inválido.
- */
 export const BackgroundDecor: React.FC = () => {
     return (
         <>

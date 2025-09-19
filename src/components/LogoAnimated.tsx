@@ -23,9 +23,14 @@ export default function LogoAnimated(){
   },[]);
 
   return (
-    <div className="mb-6" aria-label="Logo IG">{/* Animación secuencial I -> G -> unión */}
-  {/* Ampliamos el viewBox para que la G no se recorte y recentramos todo */}
-  <svg width="140" height="140" viewBox="0 0 110 110" fill="none" className="animate-[floatSlow_6s_ease-in-out_infinite]">
+    <div className="mb-6 flex justify-center items-center w-full">
+      {/* Animación secuencial I -> G -> unión, viewBox ampliado y centrado */}
+      <svg
+        viewBox="0 0 110 110"
+        fill="none"
+        className="w-20 xxs:w-16 xs:w-20 sm:w-24 md:w-28 lg:w-32 h-auto max-w-full animate-[floatSlow_6s_ease-in-out_infinite] logo-animated-svg"
+        aria-label="Logo IG"
+      >
         <defs>
           <linearGradient id="grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#5fb3ff" />
@@ -68,7 +73,18 @@ export default function LogoAnimated(){
               100% { stop-color: #5fb3ff; }
             }
           `}</style>
-          <text x="60" y="72" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontWeight="bold" fontSize="40" letterSpacing="2" fill="url(#grad)" className="logo-ig-i">I G</text>
+          <text
+            x="55"
+            y="56"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontFamily="Helvetica, Arial, sans-serif"
+            fontWeight="bold"
+            fontSize="40"
+            letterSpacing="2"
+            fill="url(#grad)"
+            className="logo-ig-i"
+          >I G</text>
           <defs>
             <linearGradient id="grad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
               <stop offset="0%" className="logo-ig-gradient" />

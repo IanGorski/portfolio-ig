@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from 'react';
+import styles from './styles/CanvasParticles.module.css';
 
 interface Particle { x: number; y: number; vx: number; vy: number; size: number; }
 
@@ -112,7 +113,7 @@ export default function CanvasParticles() {
   return (
     <canvas
       ref={ref}
-      className="fixed inset-0 -z-10 opacity-60 xxs:opacity-50 [mask-image:radial-gradient(circle_at_center,rgba(0,0,0,.9),rgba(0,0,0,0.3))]"
+      className={styles.canvas}
       aria-hidden="true"
     />
   );

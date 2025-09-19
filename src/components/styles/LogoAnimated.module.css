@@ -1,0 +1,26 @@
+.svg {
+    width: 5rem;
+    max-width: 100%;
+    height: auto;
+    animation: floatSlow 6s ease-in-out infinite
+}
+
+@keyframes floatSlow {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-4px)
+    }
+}
+
+.container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%
+}

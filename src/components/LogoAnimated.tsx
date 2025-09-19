@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from 'react';
+import styles from './styles/LogoAnimated.module.css';
 
 export default function LogoAnimated(){
   const groupRef = useRef<SVGGElement | null>(null);
@@ -23,12 +24,12 @@ export default function LogoAnimated(){
   },[]);
 
   return (
-    <div className="mb-6 flex justify-center items-center w-full">
+    <div className={styles.container}>
       {/* Animación secuencial I -> G -> unión, viewBox ampliado y centrado */}
       <svg
         viewBox="0 0 110 110"
         fill="none"
-        className="w-20 xxs:w-16 xs:w-20 sm:w-24 md:w-28 lg:w-32 h-auto max-w-full animate-[floatSlow_6s_ease-in-out_infinite] logo-animated-svg"
+        className={`${styles.svg} xxs:w-16 xs:w-20 sm:w-24 md:w-28 lg:w-32 logo-animated-svg`}
         aria-label="Logo IG"
       >
         <defs>

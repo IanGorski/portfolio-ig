@@ -2,15 +2,15 @@
 import React, { useState } from "react";
 import ContactModal from "./ContactModal";
 import { useLanguage } from '@/context/LanguageContext';
+import styles from './styles/Footer.module.css';
 
 const IconLink: React.FC<{ href: string; label: string; children: React.ReactNode }> = ({ href, label, children }) => {
-    const isHttp = href.startsWith('http');
     return (
         <a
             href={href}
-            {...(isHttp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             aria-label={label}
-            className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 flex items-center justify-center rounded-md text-blue-600 dark:text-blue-400 opacity-100 drop-shadow-sm md:drop-shadow hover:text-blue-500 dark:hover:text-sky-300 transition-colors transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500/60 focus-visible:outline-offset-2"
+            className={`${styles.iconBtn} text-blue-600 dark:text-blue-400 opacity-100 drop-shadow-sm md:drop-shadow hover:text-blue-500 dark:hover:text-sky-300 transition-colors transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500/60 focus-visible:outline-offset-2`}
         >
             {children}
         </a>
@@ -29,15 +29,14 @@ export default function Footer() {
     const [modalOpen, setModalOpen] = useState(false);
 
     return (
-        <footer id="contacto" className="section relative z-30 mt-8 sm:mt-10 md:mt-12 pb-6 sm:pb-7 md:pb-8 pt-2 sm:pt-3" tabIndex={-1} aria-label={title}>
-            {/* Solo íconos, sin fondo ni bordes */}
-            <div className="flex items-center justify-center flex-wrap gap-2.5 xxs:gap-3 sm:gap-4">
-                <div className="flex items-center justify-center flex-wrap gap-2.5 xxs:gap-3 sm:gap-4" role="navigation" aria-label={language === 'es' ? 'Redes sociales' : 'Social links'}>
+        <footer id="contacto" className={`section ${styles.footer}`} tabIndex={-1} aria-label={title}>
+            <div className={styles.iconsRow}>
+                <div className={styles.iconsRow} role="navigation" aria-label={language === 'es' ? 'Redes sociales' : 'Social links'}>
                     <button
                         type="button"
                         aria-label={language === 'es' ? 'Enviar email' : 'Send email'}
                         onClick={() => setModalOpen(true)}
-                        className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 flex items-center justify-center rounded-md text-blue-600 dark:text-blue-400 opacity-100 drop-shadow-sm md:drop-shadow hover:text-blue-500 dark:hover:text-sky-300 transition-colors transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500/60 focus-visible:outline-offset-2"
+                        className={`${styles.iconBtn} text-blue-600 dark:text-blue-400 opacity-100 drop-shadow-sm md:drop-shadow hover:text-blue-500 dark:hover:text-sky-300 transition-colors transition-transform duration-150 ease-out hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500/60 focus-visible:outline-offset-2`}
                     >
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 opacity-100 mix-blend-normal drop-shadow-sm md:drop-shadow"><path d="M1.5 6.75A2.25 2.25 0 0 1 3.75 4.5h16.5A2.25 2.25 0 0 1 22.5 6.75v10.5A2.25 2.25 0 0 1 20.25 19.5H3.75A2.25 2.25 0 0 1 1.5 17.25V6.75Zm1.91-.53a.75.75 0 0 0-1.07 1.06l8.25 8.25a.75.75 0 0 0 1.06 0l8.25-8.25a.75.75 0 1 0-1.06-1.06L12 13.69 3.41 6.22Z" /></svg>
                     </button>

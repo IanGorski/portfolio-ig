@@ -1,0 +1,22 @@
+.footer { /* wrapper del footer */
+  position: relative;
+  z-index: 30;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  padding-bottom: 1.5rem;
+}
+.iconsRow { /* contenedor de los iconos */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.iconBtn { /* botón/icono base */
+  height: 2.25rem;
+  width: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}

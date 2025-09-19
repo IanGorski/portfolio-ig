@@ -1,6 +1,7 @@
 "use client";
 import { motion, Variants } from 'framer-motion';
 import React from 'react';
+import styles from './styles/SectionHeading.module.css';
 
 export type SectionHeadingProps = {
   text: string;
@@ -53,7 +54,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       : '';
 
   return (
-    <div className={`section-heading-wrapper ${align === 'center' ? 'items-center text-center' : 'items-start'} flex flex-col gap-2 w-full`}>      
+    <div className={`${styles.wrapper} ${align === 'center' ? styles.center : styles.start}`}>
       {badge && (
         <span className="category-badge" aria-label="badge">{badge}</span>
       )}
@@ -63,9 +64,9 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         viewport={{ once: true, amount: 0.7 }}
         variants={baseVariants}
         custom={{ delayChildren, stagger }}
-        className={`${withLine ? 'section-heading-line' : ''} ${align === 'center' ? 'items-center' : ''}`}
+        className={`${withLine ? styles.withLine : ''} ${align === 'center' ? 'items-center' : ''}`}
       >
-        <Tag className={`font-bold tracking-tight ${gradientClass} ${className}`}>          
+        <Tag className={`font-bold tracking-tight ${gradientClass} ${className}`}>
           {splitByChar
             ? text.split('').map((char, i) => (
               <motion.span
@@ -77,7 +78,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             ))
             : text}
         </Tag>
-        {withLine && <span className="line-bar" aria-hidden="true" />}
+        {withLine && <span className={`line-bar ${styles.line}`} aria-hidden="true" />}
       </motion.div>
     </div>
   );

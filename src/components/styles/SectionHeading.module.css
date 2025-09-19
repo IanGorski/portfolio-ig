@@ -1,0 +1,28 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%
+}
+
+.wrapper.start {
+    align-items: flex-start;
+    text-align: left
+}
+
+.wrapper.center {
+    align-items: center;
+    text-align: center
+}
+
+.withLine {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem
+}
+
+.line {
+    height: 4px;
+    width: 110px;
+    border-radius: 9999px
+}

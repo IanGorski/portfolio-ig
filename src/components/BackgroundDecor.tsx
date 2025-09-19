@@ -1,12 +1,13 @@
 "use client";
 import React from "react";
+import styles from './styles/BackgroundDecor.module.css';
 
 export const BackgroundDecor: React.FC = () => {
     return (
         <>
             <svg
                 aria-hidden="true"
-                className="decor-svg-root absolute inset-0 w-full h-full -z-40 pointer-events-none"
+                className={`${styles.root} decor-svg-root absolute inset-0 w-full h-full -z-40 pointer-events-none`}
                 viewBox="0 0 1920 1080"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

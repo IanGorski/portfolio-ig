@@ -9,13 +9,13 @@ const sections = {
     { id: "hero", label: "Inicio" },
     { id: "about", label: "Sobre mí" },
     { id: "projects", label: "Proyectos" },
-    { id: "contact", label: "Contacto" }
+    { id: "contacto", label: "Contacto" } // Cambiado a 'contacto' para redirigir al footer
   ],
   en: [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "projects", label: "Projects" },
-    { id: "contact", label: "Contact" }
+    { id: "contacto", label: "Contact" } // Cambiado a 'contacto' para redirigir al footer
   ]
 };
 

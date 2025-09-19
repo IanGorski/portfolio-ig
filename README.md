@@ -16,12 +16,14 @@
 
 ---
 
+
 ## 🗂 Estructura del proyecto
 
 ```
 portfolio-ig/
 ├─ public/
 │  ├─ assets (svgs, íconos)
+│  ├─ videos/              # Demos de proyectos (mp4, posters)
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx        # Layout raíz (tema, fuentes, metadatos)
@@ -29,11 +31,15 @@ portfolio-ig/
 │  │  ├─ globals.css       # Estilos globales + utilidades personalizadas
 │  ├─ components/
 │  │  ├─ Hero.tsx          # Sección inicial (headline + subtítulo animado)
-│  │  ├─ Sections.tsx      # Contenedor de secciones (presentación, skills, contacto)
+│  │  ├─ Sections.tsx      # Contenedor de secciones (presentación, skills, proyectos, contacto)
+│  │  ├─ ProjectsGallery.tsx # Galería de proyectos (video, links, tecnologías)
 │  │  ├─ SectionHeading.tsx# Encabezado reutilizable (animación + variantes)
 │  │  ├─ Scene3D.tsx       # Ejemplo de integración gráfica / decorativa
 │  │  ├─ CanvasParticles.tsx / LogoAnimated.tsx / SpringDemo.tsx (si aplica)
 │  │  ├─ ...               # Más componentes visuales
+│  │  ├─ styles/           # CSS Modules por componente (ej: ProjectsGallery.module.css)
+│  ├─ data/
+│  │  └─ projects.ts       # Lista tipada de proyectos (datos, tecnologías, links)
 │  ├─ context/
 │  │  └─ LanguageContext   # Cambio ES/EN
 │  └─ (futuro) modules/    # Espacio para lógica de dominio

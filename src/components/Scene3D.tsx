@@ -1,8 +1,9 @@
 "use client";
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
+import { OrbitControls, ContactShadows } from '@react-three/drei';
 import { useRef, useState, useEffect, Suspense } from 'react';
 import * as THREE from 'three';
+import Button from '@/components/Button';
 
 function RotatingTorus({ paused, hover, lowDetail }: { paused: boolean; hover: boolean; lowDetail: boolean; }){
   const meshRef = useRef<THREE.Mesh>(null!);
@@ -33,7 +34,6 @@ function RotatingTorus({ paused, hover, lowDetail }: { paused: boolean; hover: b
 export function Scene3D() {
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
-  const [showEnv, setShowEnv] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [lowDetail, setLowDetail] = useState<undefined | boolean>(undefined);
   // Detectar condiciones para reducir geometría SOLO en cliente
@@ -43,10 +43,6 @@ export function Scene3D() {
       const small = window.innerWidth < 640;
       setLowDetail(dpr > 2 || small);
     }
-  },[]);
-  useEffect(()=>{
-    const id = setTimeout(()=> setShowEnv(true), 800); // lazy load env para LCP
-    return ()=> clearTimeout(id);
   },[]);
   // Ocultar hint tras 4s o primera interacción
   useEffect(()=>{
@@ -74,10 +70,10 @@ export function Scene3D() {
         camera={{ position:[4,3,5], fov:50 }}
         className="!absolute inset-0 !bg-transparent"
       >
-        {/* Iluminación más suave y neutra para integrarse con el fondo */}
         <ambientLight intensity={0.55} />
         <directionalLight position={[5,8,4]} intensity={1} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
         <spotLight position={[-6,6,-4]} angle={0.5} intensity={0.5} penumbra={0.6} />
+        <pointLight position={[10, 10, 10]} intensity={0.3} />
         <group position={[0,0,0]}> 
           <RotatingTorus paused={paused} hover={hover} lowDetail={lowDetail ?? false} />
           {/* Sombra de contacto suave en lugar del disco oscuro */}
@@ -92,11 +88,6 @@ export function Scene3D() {
             color="#1d2732"
           />
         </group>
-        {showEnv && (
-          <Suspense fallback={null}>
-            <Environment preset="studio" />
-          </Suspense>
-        )}
         <OrbitControls enablePan={false} minDistance={3} maxDistance={10} />
       </Canvas>
       <div className="absolute top-5 left-6 flex items-center gap-2 z-10">
@@ -105,13 +96,15 @@ export function Scene3D() {
             Arrastra para rotar
           </div>
         )}
-        <button
+        <Button
           onClick={()=> setPaused(p=> !p)}
-          className="h-7 w-7 flex items-center justify-center rounded-md bg-white/70 dark:bg-zinc-800/60 backdrop-blur border border-white/50 dark:border-white/10 text-gray-700 dark:text-zinc-200 text-xs font-medium hover:bg-blue-100 dark:hover:bg-zinc-700 transition-colors shadow-sm"
+          variant="ghost"
+          size="sm"
+          className="h-7 w-7 !p-0 bg-white/70 dark:bg-zinc-800/60 backdrop-blur border border-white/50 dark:border-white/10 text-gray-700 dark:text-zinc-200 text-xs font-medium hover:bg-blue-100 dark:hover:bg-zinc-700 shadow-sm"
           aria-label={paused ? 'Reanudar rotación' : 'Pausar rotación'}
         >
           {paused ? '▶' : 'Ⅱ'}
-        </button>
+        </Button>
       </div>
     </div>
   );

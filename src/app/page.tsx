@@ -2,6 +2,7 @@ import Hero from '@/components/Hero';
 import Sections from '@/components/Sections';
 import SpringDemo from '@/components/SpringDemo';
 import LogoAnimated from '@/components/LogoAnimated';
+import ComponentShowcase from '@/components/ComponentShowcase';
 
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <section id="about" className="section">
         <Hero />
         <SpringDemo />
+        <ComponentShowcase />
         <Sections />
       </section>
     </main>

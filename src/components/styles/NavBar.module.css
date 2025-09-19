@@ -1,0 +1,55 @@
+.nav {
+    -webkit-backdrop-filter: saturate(140%) blur(6px);
+    backdrop-filter: saturate(140%) blur(6px)
+}
+
+.inner {
+    max-width: 64rem;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: .02em
+}
+
+.menu {
+    gap: 1rem;
+}
+
+.link {
+    position: relative
+}
+
+.link:focus-visible {
+    outline: 2px solid rgba(59, 130, 246, .6);
+    outline-offset: 2px;
+    border-radius: .5rem
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem
+}
+
+.iconBtn,
+.langBtn,
+.themeBtn {
+    border-radius: .5rem
+}
+
+.dropdown {
+    -webkit-backdrop-filter: saturate(140%) blur(6px);
+    backdrop-filter: saturate(140%) blur(6px)
+}
+
+.dropdownLink:focus-visible {
+    outline: 2px solid rgba(59, 130, 246, .6);
+    outline-offset: 2px;
+    border-radius: .5rem
+}

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import emailjs from '@emailjs/browser';
+import styles from './styles/ContactModal.module.css';
 
 export default function ContactModal({ open, onClose }: { open: boolean; onClose: () => void }) {
     const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -38,18 +39,12 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-            <div className="bg-white dark:bg-zinc-900 rounded-xl shadow-lg p-6 w-full max-w-md relative">
-                <button
-                    onClick={onClose}
-                    className="absolute top-3 right-3 text-gray-500 hover:text-blue-600 text-xl font-bold"
-                    aria-label="Cerrar"
-                >
-                    ×
-                </button>
-                <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-zinc-100">Contacto</h2>
+        <div className={styles.overlay}>
+            <div className={styles.modal}>
+                <button onClick={onClose} className={styles.closeBtn} aria-label="Cerrar">×</button>
+                <h2 className={styles.title}>Contacto</h2>
                 {sent ? (
-                    <div className="text-green-600 dark:text-green-400 text-center py-6">
+                    <div style={{ color: '#22c55e', textAlign: 'center', padding: '1rem 0' }}>
                         ¡Mensaje enviado! Pronto te responderé.
                     </div>
                 ) : (
@@ -60,7 +55,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                             placeholder="Nombre"
                             value={form.name}
                             onChange={handleChange}
-                            className="border rounded px-3 py-2 focus:outline-blue-500 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-zinc-100"
+                            className={styles.field}
                             required
                         />
                         <input
@@ -69,7 +64,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                             placeholder="Email"
                             value={form.email}
                             onChange={handleChange}
-                            className="border rounded px-3 py-2 focus:outline-blue-500 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-zinc-100"
+                            className={styles.field}
                             required
                         />
                         <textarea
@@ -77,14 +72,11 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                             placeholder="Mensaje"
                             value={form.message}
                             onChange={handleChange}
-                            className="border rounded px-3 py-2 min-h-[80px] focus:outline-blue-500 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-zinc-100"
+                            className={`${styles.field} ${styles.textarea}`}
                             required
                         />
-                        {error && <div className="text-red-500 text-sm">{error}</div>}
-                        <button
-                            type="submit"
-                            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded mt-2 transition-colors"
-                        >
+                        {error && <div className={styles.error}>{error}</div>}
+                        <button type="submit" className={styles.submit}>
                             Enviar
                         </button>
                     </form>

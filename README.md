@@ -86,15 +86,6 @@ Abre: http://localhost:3000
 
 ---
 
-## 📦 Despliegue en Vercel
-
-1. Haz push a tu repositorio en GitHub.
-2. Ve a [vercel.com](https://vercel.com/) y conecta el repo.
-3. Vercel detecta Next.js automáticamente y despliega.
-4. Si tienes lockfiles duplicados, elimina el que no corresponda para evitar warnings.
-
----
-
 ## ♿ Accesibilidad
 - Contraste controlado en texto principal
 - Animaciones moderadas y desacopladas (sin bloquear interacción)

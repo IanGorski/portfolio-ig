@@ -4,14 +4,13 @@ export type Project = {
   descriptionEs: string;
   descriptionEn: string;
   repoUrl: string;
-  videoUrl: string; // Puede ser .mp4 o enlace de stream
-  posterUrl?: string; // Imagen de previsualización opcional
-  deployUrl?: string; // Enlace al despliegue (Vercel u otro)
-  techs?: string[]; // Tecnologías aplicadas
+  videoUrl: string; 
+  posterUrl?: string; 
+  deployUrl?: string; 
+  techs?: string[]; 
 };
 
 export const projects: Project[] = [
-  // Ejemplos iniciales; reemplaza por tus proyectos reales
   {
     id: 'landing-auth',
     title: 'Landing Page - Autenticación Robusta',

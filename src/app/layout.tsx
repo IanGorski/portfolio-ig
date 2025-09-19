@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-  <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative overflow-x-hidden`}>
+  <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative overflow-x-hidden min-h-screen flex flex-col`}>
         <script
           dangerouslySetInnerHTML={{
             __html: `(() => { try { const t = localStorage.getItem('theme'); if(t==='dark'){ document.documentElement.classList.add('dark'); document.body.dataset.theme='dark'; } } catch(e){} })();`
@@ -44,7 +44,7 @@ export default function RootLayout({
               initial={{ opacity: 0, filter: 'blur(14px)' }}
               animate={{ opacity: 1, filter: 'blur(0px)' }}
               transition={{ duration: 0.9, ease: 'easeOut' }}
-              className="relative z-10"
+              className="relative z-10 flex-1"
             >
               {children}
             </motion.main>

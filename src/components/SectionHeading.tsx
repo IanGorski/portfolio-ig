@@ -53,7 +53,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       : '';
 
   return (
-    <div className={`section-heading-wrapper ${align === 'center' ? 'items-center text-center' : 'items-start'} flex flex-col gap-2 w-full`}>      
+    <div className={`section-heading-wrapper ${align === 'center' ? 'items-center text-center' : 'items-start'} flex flex-col gap-2 w-full`}>
       {badge && (
         <span className="category-badge" aria-label="badge">{badge}</span>
       )}
@@ -65,7 +65,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         custom={{ delayChildren, stagger }}
         className={`${withLine ? 'section-heading-line' : ''} ${align === 'center' ? 'items-center' : ''}`}
       >
-        <Tag className={`font-bold tracking-tight ${gradientClass} ${className}`}>          
+        <Tag className={`font-bold tracking-tight ${gradientClass} ${className}`}>
           {splitByChar
             ? text.split('').map((char, i) => (
               <motion.span

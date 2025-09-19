@@ -2,6 +2,7 @@
 import { Scene3D } from '@/components/Scene3D';
 import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from './SectionHeading';
+import Footer from './Footer';
 import { useState } from "react";
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -216,53 +217,6 @@ function SkillsSection() {
   );
 }
 
-function ContactSection() {
-  const { language } = useLanguage();
-  const title = language === 'es' ? 'Contacto' : 'Contact';
-  const items = language === 'es'
-    ? [
-      'Email: agrega@tu.email',
-      'GitHub: github.com/IanGorski',
-      'LinkedIn: Agregar perfil',
-      'Otras redes: Agregar'
-    ]
-    : [
-      'Email: add@your.email',
-      'GitHub: github.com/IanGorski',
-      'LinkedIn: Add profile',
-      'Other networks: Add'
-    ];
-  return (
-    <section id="contacto" className="section">
-  <SectionHeading text={title} tag="h2" className="text-3xl mb-4" />
-      <ul className="space-y-1">
-        {items.map((item, idx) => (
-          <motion.li
-            key={idx}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.7 }}
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.012, delayChildren: 0.2 } }
-            }}
-          >
-            {item.split('').map((char, i) => (
-              <motion.span
-                key={i}
-                variants={{
-                  hidden: { opacity: 0, filter: 'blur(8px)', x: 30 },
-                  visible: { opacity: 1, filter: 'blur(0px)', x: 0, transition: { type: 'spring', stiffness: 500, damping: 18 } }
-                }}
-                style={char === ' ' ? { display: 'inline-block', width: '0.3em' } : {}}
-              >{char}</motion.span>
-            ))}
-          </motion.li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 export default function Sections() {
   return (
@@ -277,7 +231,7 @@ export default function Sections() {
       </section>
       <div className="flex flex-col gap-12 xxs:gap-10 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
         <SkillsSection />
-        <ContactSection />
+        <Footer />
       </div>
     </>
   );

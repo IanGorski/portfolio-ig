@@ -12,6 +12,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'call-center-analytics',
+    title: 'Sistema de Gestión de Casos y Bajas para Call Center',
+    descriptionEs:
+      'Aplicación de escritorio multiplataforma (React + Vite + Electron) para gestionar casos y bajas con dashboards interactivos, CRUD con filtros/paginación y exportación a Excel/CSV. Soporta trabajo offline con persistencia local y theming con variables CSS.',
+    descriptionEn:
+      'Cross‑platform desktop app (React + Vite + Electron) to manage cases and cancellations with interactive dashboards, CRUD with filters/pagination and Excel/CSV export. Supports offline work via local persistence and theming with CSS variables.',
+    repoUrl: 'https://github.com/IanGorski/call_center_analytics_tool',
+    videoUrl: '/videos/call-center-analytics.mp4',
+    posterUrl: '/videos/call-center-analytics-poster.jpg',
+    deployUrl: 'https://call-center-analytics-tool-jggz.vercel.app/',
+    techs: [
+      'React 19.1.0',
+      'Vite 7.0.4',
+      'Electron 30.5.1',
+      'electron-builder 26.0.12',
+      'xlsx 0.18.5',
+      'ESLint 9.30.1',
+      'Lucide React',
+      'CSS Custom Properties'
+    ]
+  },
+  {
     id: 'landing-auth',
     title: 'Landing Page - Autenticación Robusta',
     descriptionEs: 'Landing con sistema de autenticación robusta, manejo de sesión y despliegue en Vercel. Incluye flujo de login/registro y protección de rutas.',

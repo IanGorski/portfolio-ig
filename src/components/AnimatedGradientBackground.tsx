@@ -22,7 +22,6 @@ export const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProp
     return (
         <div aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-50 overflow-hidden ${className || ''} agb-root`} data-blur={blur} data-opacity={opacity} data-duration={duration}>
             <div className="absolute inset-0 animate-gradientMotion agb-layer" />
-            <div className="absolute inset-0 mix-blend-overlay opacity-[0.15] dark:opacity-[0.22] agb-overlay" />
             <style jsx global>{`
         .agb-root { opacity: var(--agb-opacity); }
         .agb-root[data-blur] { filter: blur(var(--agb-blur)); }
@@ -35,7 +34,7 @@ export const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProp
           background-size: 200% 200%;
           background-attachment: fixed;
         }
-        .agb-overlay { background: linear-gradient(115deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 60%); }
+  /* Eliminada capa overlay blanquecina para evitar lavado de texto */
         .agb-root { --agb-duration: ${duration}; --agb-opacity: ${opacity}; --agb-blur: ${blur}px; }
         @keyframes gradientMotion {
           0% { transform: translate3d(0%,0%,0); }

@@ -1,8 +1,8 @@
 "use client";
 import React from 'react';
 import { motion } from 'framer-motion';
-import { projects } from '@/data/projects';
-import { useLanguage } from '@/context/LanguageContext';
+import { projects } from '../data/projects';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function ProjectsGallery() {
   const { language } = useLanguage();

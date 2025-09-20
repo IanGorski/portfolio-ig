@@ -1,9 +1,38 @@
 "use client";
-import { Scene3D } from '@/components/Scene3D';
+import dynamic from 'next/dynamic';
+import React from 'react';
+// Carga perezosa de la escena 3D (versión Three.js pura) para evitar conflictos de reconciler
+const Scene3DLazy = dynamic(() => import('@/components/Scene3DThree'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[52vh] xxs:h-[48vh] min-h-[320px] md:min-h-[420px] flex items-center justify-center text-sm text-zinc-600 dark:text-zinc-300">
+      Cargando escena 3D…
+    </div>
+  )
+});
+
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }>{
+  constructor(props: { children: React.ReactNode }){
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError(){
+    return { hasError: true };
+  }
+  componentDidCatch(){ /* noop log if needed */ }
+  render(){
+    if(this.state.hasError){
+      return <div className="h-[52vh] xxs:h-[48vh] min-h-[320px] md:min-h-[420px] flex items-center justify-center text-sm text-zinc-600 dark:text-zinc-300">
+        No se pudo cargar la vista 3D.
+      </div>;
+    }
+    return this.props.children as React.ReactElement;
+  }
+}
 import { motion, AnimatePresence } from "framer-motion";
-import SectionHeading from './SectionHeading';
 import { useState } from "react";
 import { useLanguage } from '@/context/LanguageContext';
+import ProjectsGallery from './ProjectsGallery';
 
 function PresentationSection() {
   const { language } = useLanguage();
@@ -13,8 +42,9 @@ function PresentationSection() {
     : "Hi, I'm Ian Gorski. I'm a Full Stack Developer with experience in JavaScript, TypeScript, React, Node.js and modern web technologies. I'm passionate about solving problems through code, creating intuitive interfaces, and building robust solutions for both frontend and backend. In this portfolio you'll find practice projects, complete applications, and exercises that showcase my growth as a professional.";
   return (
     <section id="presentacion" className="section pt-10">
-  <SectionHeading text={title} tag="h2" className="text-3xl mb-4" />
-      <motion.p
+  <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
+  <motion.p
+  className="mb-6 text-lg leading-normal font-normal dark:font-normal text-[color:var(--foreground)] max-w-none mix-blend-normal relative z-10"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.7 }}
@@ -30,7 +60,7 @@ function PresentationSection() {
               hidden: { opacity: 0 },
               visible: { opacity: 1, transition: { duration: 0.18 } }
             }}
-            style={char === ' ' ? { display: 'inline-block', width: '0.3em' } : {}}
+            style={char === ' ' ? { display: 'inline-block', width: '0.3em' } : undefined}
           >{char}</motion.span>
         ))}
       </motion.p>
@@ -64,9 +94,8 @@ function SkillsSection() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const tabNames = ['Todas', ...categories.map(c => c.title)];
   return (
-    <section id="skills" className="section flex justify-center items-center py-10 xxs:py-8">
-      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 md:px-10">
-        <SectionHeading text={title} tag="h2" withLine className="text-3xl sm:text-4xl" />
+    <section id="skills" className="section py-10 xxs:py-8">
+      <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
         {/* Botón de categorías para móviles/tablets */}
         <div className="md:hidden mb-6">
           <button
@@ -105,7 +134,7 @@ function SkillsSection() {
         </div>
 
         {/* Chips/grilla desde md+ */}
-        <div className="hidden md:grid md:grid-cols-4 gap-4 mb-8">
+  <div className="hidden md:grid md:grid-cols-4 gap-4 mb-8">
           {tabNames.map(tab => {
             const isActive = selected === tab;
             return (
@@ -120,7 +149,7 @@ function SkillsSection() {
             );
           })}
         </div>
-        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-6 sm:gap-y-10 items-stretch w-full justify-items-stretch">
+  <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-6 sm:gap-y-10 items-stretch w-full justify-items-stretch">
         {(selected==='Todas' ? categories : categories.filter(c => c.title===selected)).map((cat, idx) => {
           const Icon = () => {
             switch(cat.title.toLowerCase()) {
@@ -211,7 +240,6 @@ function SkillsSection() {
           );
         })}
       </div>
-      </div>
     </section>
   );
 }
@@ -220,17 +248,14 @@ function SkillsSection() {
 export default function Sections() {
   return (
     <>
-      <div className="flex flex-col gap-12 xxs:gap-10 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
-        <PresentationSection />
-      </div>
-      <section id="projects" className="section px-0">
-        <div className="w-full">
-          <Scene3D />
-        </div>
+      <PresentationSection />
+      <section id="projects" className="w-full px-0" style={{marginLeft:0, marginRight:0, maxWidth:'100vw'}}>
+        <ErrorBoundary>
+          <Scene3DLazy />
+        </ErrorBoundary>
       </section>
-      <div className="flex flex-col gap-12 xxs:gap-10 w-full max-w-screen-lg overflow-x-hidden px-4 items-start">
-        <SkillsSection />
-      </div>
+      <ProjectsGallery />
+      <SkillsSection />
     </>
   );
 }

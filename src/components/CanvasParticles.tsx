@@ -42,7 +42,7 @@ export default function CanvasParticles() {
     const tick = () => {
       if (!canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.fillStyle = 'rgba(255,255,255,0.34)';
       ctx.lineWidth = 0.6;
       const particles = particlesRef.current;
 
@@ -61,7 +61,7 @@ export default function CanvasParticles() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < LINK_DIST) {
             const alpha = 1 - dist / LINK_DIST;
-            ctx.strokeStyle = `rgba(95,179,255,${alpha * 0.45})`;
+            ctx.strokeStyle = `rgba(95,179,255,${alpha * 0.28})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }

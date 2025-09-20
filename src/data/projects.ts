@@ -70,4 +70,5 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/IanGorski/demo-2',
     videoUrl: '/videos/demo2.mp4'
   }
+  ,
 ];

@@ -19,34 +19,43 @@
 
 ## 🗂 Estructura del proyecto
 
+La siguiente es la estructura actual del repositorio con los archivos y carpetas más relevantes:
+
 ```
 portfolio-ig/
+├─ app/
+│  ├─ layout.tsx           # Layout raíz: proveedores, fondo, NavBar y Footer
+│  ├─ page.tsx             # Página principal (composición de secciones)
+│  └─ globals.css          # Estilos globales y utilidades (Tailwind + reglas custom)
 ├─ public/
-│  ├─ assets (svgs, íconos)
-│  ├─ videos/              # Demos de proyectos (mp4, posters)
+│  ├─ videos/
+│  │  └─ landing-auth.mp4  # Demo video usado en la galería
 ├─ src/
-│  ├─ app/
-│  │  ├─ layout.tsx        # Layout raíz (tema, fuentes, metadatos)
-│  │  ├─ page.tsx          # Página principal (Home)
-│  │  ├─ globals.css       # Estilos globales + utilidades personalizadas
-│  ├─ components/
-│  │  ├─ Hero.tsx          # Sección inicial (headline + subtítulo animado)
-│  │  ├─ Sections.tsx      # Contenedor de secciones (presentación, skills, proyectos, contacto)
-│  │  ├─ ProjectsGallery.tsx # Galería de proyectos (video, links, tecnologías)
-│  │  ├─ SectionHeading.tsx# Encabezado reutilizable (animación + variantes)
-│  │  ├─ Scene3D.tsx       # Ejemplo de integración gráfica / decorativa
-│  │  ├─ CanvasParticles.tsx / LogoAnimated.tsx / SpringDemo.tsx (si aplica)
-│  │  ├─ ...               # Más componentes visuales
-│  │  ├─ styles/           # CSS Modules por componente (ej: ProjectsGallery.module.css)
-│  ├─ data/
-│  │  └─ projects.ts       # Lista tipada de proyectos (datos, tecnologías, links)
+│  ├─ components/          # Componentes UI reutilizables
+│  │  ├─ AnimatedGradientBackground.tsx
+│  │  ├─ BackgroundDecor.tsx
+│  │  ├─ CanvasParticles.tsx
+│  │  ├─ Hero.tsx
+│  │  ├─ Sections.tsx
+│  │  ├─ ProjectsGallery.tsx
+│  │  ├─ Scene3DThree.tsx   # Versión Three.js pura para la escena 3D
+│  │  ├─ Scene3D.tsx        # Versión react-three/fiber (no siempre usada)
+│  │  ├─ Footer.tsx
+│  │  ├─ NavBar.tsx
+│  │  ├─ ContactModal.tsx
+│  │  └─ styles/            # CSS Modules por componente
 │  ├─ context/
-│  │  └─ LanguageContext   # Cambio ES/EN
-│  └─ (futuro) modules/    # Espacio para lógica de dominio
-├─ eslint.config.mjs
-├─ tsconfig.json
-├─ next.config.ts
+│  │  ├─ LanguageContext.tsx
+│  │  └─ ThemeContext.tsx
+│  └─ data/
+│     └─ projects.ts       # Datos de proyectos (títulos, descripciones, videos, links)
+├─ src/data/projects.ts    # listado de proyectos usado por la galería
 ├─ package.json
+├─ tsconfig.json
+├─ tailwind.config.mjs
+├─ postcss.config.mjs
+├─ next.config.ts
+├─ eslint.config.mjs
 └─ README.md
 ```
 
@@ -114,7 +123,6 @@ Uso personal / educativo. Puedes forkar y adaptar libremente. Si reutilizas gran
 ## Contacto
 Si querés colaborar o dar feedback:
 - GitHub: https://github.com/IanGorski
-- (Agregar LinkedIn / email cuando esté listo)
 
 ---
 

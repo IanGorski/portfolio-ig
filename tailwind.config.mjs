@@ -3,17 +3,18 @@ const config = {
   darkMode: 'class',
   content: [
     './src/**/*.{js,ts,jsx,tsx,mdx}',
-    './public/**/*.{svg,png,js}'
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './public/**/*.{svg,png,js}',
   ],
   theme: {
     extend: {
       screens: {
-        xxs: '300px', // 300px - teléfonos muy pequeños
-        xs: '360px',  // 360px - teléfonos comunes
+        xxs: '300px',
+        xs: '360px',
       },
-    }
+    },
   },
-  plugins: []
+  plugins: [],
 };
 
 export default config;

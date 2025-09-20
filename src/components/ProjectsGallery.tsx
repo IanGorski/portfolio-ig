@@ -10,7 +10,7 @@ export default function ProjectsGallery() {
   return (
     <section className="section py-8">
       <h2 className="text-2xl sm:text-3xl font-bold mb-4">{language === 'es' ? 'Proyectos' : 'Projects'}</h2>
-      <p className="mb-6 text-base text-gray-700 dark:text-zinc-300">
+  <p className="mb-6 text-lg leading-normal font-normal dark:font-normal text-[color:var(--foreground)] max-w-none mix-blend-normal">
         {language === 'es'
           ? 'Acá te muestro algunos de mis proyectos favoritos. Podés ver el video, chusmear el código en GitHub y leer una mini descripción. ¡Espero que te gusten!'
           : "Here's a few of my favorite projects. You can watch a demo, check out the code on GitHub, and read a short description. Hope you like them!"}

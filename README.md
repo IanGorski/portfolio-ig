@@ -2,6 +2,28 @@
 
 [![Deploy en Vercel](https://vercel.com/button)](https://portfolio-ig-tan.vercel.app/)
 
+Este es mi portfolio personal, desarrollado con Next.js y animaciones avanzadas. Acá muestro mis proyectos destacados, mis habilidades y las tecnologías que domino, todo en una interfaz moderna, responsive y accesible.
+
+**Funcionalidades principales:**
+- Galería de proyectos con videos, descripciones y enlaces directos a GitHub y Vercel.
+- Animaciones micro-interactivas, efectos 3D y tilt en tarjetas.
+- Sección de habilidades con categorías animadas y menú móvil optimizado.
+- Modo oscuro, personalización visual y soporte multilenguaje (español/inglés).
+- Escena 3D interactiva con react-three-fiber y partículas canvas.
+- Accesibilidad mejorada: contraste, navegación por teclado y estructura semántica.
+- Optimización para móviles y tablets: breakpoints, grillas y paddings adaptativos.
+- Contacto directo y feedback visual con modales y alertas animadas.
+
+**Tecnologías utilizadas:**
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- React Three Fiber & Drei
+- Context API (gestión de idioma y tema)
+- Geist (fuente principal)
+- ESLint, PostCSS, configuración avanzada de breakpoints
+
 ---
 
 ## ✨ Mejoras recientes
@@ -30,6 +52,7 @@ portfolio-ig/
 ├─ public/
 │  ├─ videos/
 │  │  └─ landing-auth.mp4  # Demo video usado en la galería
+├  │  └─ gestor-postulaciones-tareas.mp4 # Otro video demo
 ├─ src/
 │  ├─ components/          # Componentes UI reutilizables
 │  │  ├─ AnimatedGradientBackground.tsx

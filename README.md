@@ -1,6 +1,6 @@
 # 📁 Portfolio – Ian Gorski (Next.js + Animaciones + 3D)
 
-[![Deploy en Vercel](https://vercel.com/button)](https://portfolio-ig-two.vercel.app/)
+[![Deploy en Vercel](https://vercel.com/button)](https://portfolio-ig-seven.vercel.app/)
 
 ---
 

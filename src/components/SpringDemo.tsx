@@ -9,7 +9,7 @@ export default function SpringDemo(){
   return (
     <div className="flex justify-center py-10">
       <animated.button style={props} onClick={()=>setToggle(t=>!t)} className={styles.springDemoBtn}>
-        Click spring
+        {/* Botón sin texto */}
       </animated.button>
     </div>
   );

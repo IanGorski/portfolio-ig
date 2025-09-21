@@ -38,8 +38,8 @@ function PresentationSection() {
   const { language } = useLanguage();
   const title = language === 'es' ? 'Presentación' : 'Presentation';
   const text = language === 'es'
-    ? 'Hola, soy Ian Gorski. Soy desarrollador full stack con experiencia en JavaScript, TypeScript, React, Node.js y tecnologías modernas para el desarrollo de aplicaciones web. Me apasiona resolver problemas mediante la programación, crear interfaces intuitivas y construir soluciones robustas tanto en el frontend como en el backend. En este portfolio encontrarás proyectos de práctica, aplicaciones completas y ejercicios que reflejan mi evolución como profesional.'
-    : "Hi, I'm Ian Gorski. I'm a Full Stack Developer with experience in JavaScript, TypeScript, React, Node.js and modern web technologies. I'm passionate about solving problems through code, creating intuitive interfaces, and building robust solutions for both frontend and backend. In this portfolio you'll find practice projects, complete applications, and exercises that showcase my growth as a professional.";
+    ? 'Hola, soy Ian Gorski. Me especializo en el desarrollo web moderno y multiplataforma, aplicando tecnologías avanzadas como React, TypeScript, Vite, Electron y Material UI. Disfruto crear interfaces intuitivas, optimizar la experiencia de usuario y construir soluciones robustas con buenas prácticas y arquitectura escalable.'
+    : "Hi, I'm Ian Gorski. I specialize in modern and cross-platform web development, applying advanced technologies like React, TypeScript, Vite, Electron and Material UI. I enjoy creating intuitive interfaces, optimizing user experience and building robust solutions with best practices and scalable architecture.";
   return (
     <section id="presentacion" className="section pt-10">
   <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
@@ -79,7 +79,29 @@ function SkillsSection() {
       { title: 'Bases de datos', items: ['(Completar)'] },
       { title: 'Trabajo en equipo', items: ['(Completar)'] },
       { title: 'Metodologías', items: ['Desarrollo incremental', 'Documentación', 'Buenas prácticas'] },
-      { title: 'Otros', items: ['Diseño de interfaces', 'Animaciones', 'Gestión de sesión', 'Autenticación robusta'] }
+      { title: 'Otros', items: ['Diseño de interfaces', 'Animaciones', 'Gestión de sesión', 'Autenticación robusta'] },
+      {
+        title: 'Tecnologías y prácticas avanzadas',
+        items: [
+          'React avanzado (hooks, Context API, patrones de diseño, modularización)',
+          'Vite (configuración, optimización)',
+          'Material UI y Framer Motion (UI moderna, animaciones)',
+          'Electron (apps de escritorio multiplataforma)',
+          'TypeScript avanzado (genéricos, type guards, inferencia, utilidades, patrones)',
+          'JavaScript moderno (ES6+, asincronía, promesas, patrones funcionales)',
+          'CSS Modules y Custom Properties (theming, encapsulación)',
+          'Testing automatizado (Testing Library, Vitest, cobertura)',
+          'Gestión de estado global/local (Context API, hooks personalizados)',
+          'Exportación/importación de datos (xlsx, CSV, PDF)',
+          'Accesibilidad (a11y) y usabilidad',
+          'Principios de diseño y arquitectura (DRY, SOLID, KISS, Separation of Concerns)',
+          'Despliegue y empaquetado multiplataforma (Electron, Vercel, Heroku, AWS)',
+          'Integración con APIs y servicios externos',
+          'Optimización de performance y lazy loading',
+          'Notificaciones push y feedback visual',
+          'Responsive Design avanzado'
+        ]
+      }
     ]
     : [
       { title: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS'] },
@@ -88,69 +110,58 @@ function SkillsSection() {
       { title: 'Databases', items: ['(To complete)'] },
       { title: 'Teamwork', items: ['(To complete)'] },
       { title: 'Methodologies', items: ['Incremental development', 'Documentation', 'Best practices'] },
-      { title: 'Other', items: ['Interface design', 'Animations', 'Session management', 'Robust authentication'] }
+      { title: 'Other', items: ['Interface design', 'Animations', 'Session management', 'Robust authentication'] },
+      {
+        title: 'Advanced technologies & practices',
+        items: [
+          'Advanced React (hooks, Context API, design patterns, modularization)',
+          'Vite (configuration, optimization)',
+          'Material UI & Framer Motion (modern UI, animations)',
+          'Electron (cross-platform desktop apps)',
+          'Advanced TypeScript (generics, type guards, inference, utilities, patterns)',
+          'Modern JavaScript (ES6+, async, promises, functional patterns)',
+          'CSS Modules & Custom Properties (theming, encapsulation)',
+          'Automated testing (Testing Library, Vitest, coverage)',
+          'Global/local state management (Context API, custom hooks)',
+          'Data export/import (xlsx, CSV, PDF)',
+          'Accessibility (a11y) & usability',
+          'Design & architecture principles (DRY, SOLID, KISS, Separation of Concerns)',
+          'Cross-platform deployment & packaging (Electron, Vercel, Heroku, AWS)',
+          'API & external service integration',
+          'Performance optimization & lazy loading',
+          'Push notifications & visual feedback',
+          'Advanced Responsive Design'
+        ]
+      }
     ];
-  const [selected, setSelected] = useState('Todas');
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const tabNames = ['Todas', ...categories.map(c => c.title)];
+  // Eliminados estados y variables no utilizados
+  // Estado para controlar qué tarjetas están abiertas
+  const [openCards, setOpenCards] = useState<Record<string, boolean>>({});
+
+  const toggleCard = (title: string) => {
+    setOpenCards(prev => ({ ...prev, [title]: !prev[title] }));
+  };
+
   return (
     <section id="skills" className="section py-10 xxs:py-8">
       <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
-        {/* Botón de categorías para móviles/tablets */}
-        <div className="md:hidden mb-6">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(o => !o)}
-            className="w-full inline-flex items-center justify-between rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/70 px-3 py-2 text-sm font-medium text-gray-800 dark:text-zinc-200 shadow-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-          >
-            <span>{language === 'es' ? 'Categorías' : 'Categories'}: {selected}</span>
-            <span aria-hidden>▾</span>
-          </button>
-            <AnimatePresence>
-              {mobileOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -16, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
-                  className="mt-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-zinc-900/90 backdrop-blur p-2 max-h-64 overflow-y-auto shadow-lg"
-                  style={{ originY: 0 }}
-                >
-                  <div className="grid grid-cols-1 gap-2">
-                    {tabNames.map(tab => (
-                      <button
-                        key={tab}
-                        type="button"
-                        onClick={() => { setSelected(tab); setMobileOpen(false); }}
-                        className={`w-full text-left px-3 py-2 rounded-md border transition-colors text-[13px] ${selected===tab ? 'bg-blue-600 text-white border-blue-600' : 'bg-zinc-100/70 dark:bg-zinc-800/60 text-gray-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200/70 dark:hover:bg-zinc-700/60'}`}
-                      >
-                        {tab}
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-        </div>
-
-        {/* Chips/grilla desde md+ */}
-  <div className="hidden md:grid md:grid-cols-4 gap-4 mb-8">
-          {tabNames.map(tab => {
-            const isActive = selected === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={()=> setSelected(tab)}
-                className={`inline-flex items-center justify-center w-full rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400/60 ${isActive ? 'bg-blue-600 text-white border-blue-600 shadow' : 'bg-zinc-100/70 dark:bg-zinc-800/60 text-gray-700 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700'}`}
-              >
-                {tab}
-              </button>
-            );
-          })}
-        </div>
-  <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-6 sm:gap-y-10 items-stretch w-full justify-items-stretch">
-        {(selected==='Todas' ? categories : categories.filter(c => c.title===selected)).map((cat, idx) => {
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-6 sm:gap-y-10 items-stretch w-full justify-items-stretch">
+        {categories.map((cat, idx) => {
+          const accentByCat: Record<string, { ring: string; from: string; to: string; dot: string }> = {
+            'lenguajes':   { ring: 'ring-violet-400/60', from: 'from-violet-400/25', to: 'to-fuchsia-400/25', dot: 'bg-violet-500' },
+            'languages':   { ring: 'ring-violet-400/60', from: 'from-violet-400/25', to: 'to-fuchsia-400/25', dot: 'bg-violet-500' },
+            'frameworks':  { ring: 'ring-blue-400/60',   from: 'from-blue-400/25',   to: 'to-cyan-400/25',    dot: 'bg-blue-500' },
+            'testing':     { ring: 'ring-pink-400/60',   from: 'from-pink-400/25',   to: 'to-rose-400/25',    dot: 'bg-pink-500' },
+            'bases de datos': { ring: 'ring-amber-400/60', from: 'from-amber-400/25', to: 'to-orange-400/25',  dot: 'bg-amber-500' },
+            'databases':   { ring: 'ring-amber-400/60',  from: 'from-amber-400/25',  to: 'to-orange-400/25',  dot: 'bg-amber-500' },
+            'trabajo en equipo': { ring: 'ring-indigo-400/60', from: 'from-indigo-400/25', to: 'to-blue-400/25', dot: 'bg-indigo-500' },
+            'teamwork':    { ring: 'ring-indigo-400/60', from: 'from-indigo-400/25', to: 'to-blue-400/25',    dot: 'bg-indigo-500' },
+            'metodologías': { ring: 'ring-fuchsia-400/60', from: 'from-fuchsia-400/25', to: 'to-purple-400/25', dot: 'bg-fuchsia-500' },
+            'methodologies': { ring: 'ring-fuchsia-400/60', from: 'from-fuchsia-400/25', to: 'to-purple-400/25', dot: 'bg-fuchsia-500' },
+            'otros':       { ring: 'ring-teal-400/60',   from: 'from-teal-400/25',   to: 'to-emerald-400/25', dot: 'bg-teal-500' },
+            'other':       { ring: 'ring-teal-400/60',   from: 'from-teal-400/25',   to: 'to-emerald-400/25', dot: 'bg-teal-500' },
+          };
+          const acc = accentByCat[cat.title.toLowerCase()] ?? { ring: 'ring-blue-400/60', from: 'from-blue-100/40', to: 'to-gray-100/60', dot: 'bg-blue-500' };
           const Icon = () => {
             switch(cat.title.toLowerCase()) {
               case 'lenguajes':
@@ -176,66 +187,53 @@ function SkillsSection() {
                 return null;
             }
           };
-          const handleMove: React.MouseEventHandler<HTMLDivElement> = (e) => {
-            const card = e.currentTarget;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rx = ((y / rect.height) - 0.5) * 10; // rotateX
-            const ry = ((x / rect.width) - 0.5) * 14; // rotateY
-            card.style.transform = `translateY(-6px) rotateX(${ -rx }deg) rotateY(${ ry }deg)`;
-          };
-          const handleLeave: React.MouseEventHandler<HTMLDivElement> = (e) => {
-            const card = e.currentTarget;
-            card.style.transform = '';
-          };
+          const isOpen = !!openCards[cat.title];
           return (
-            <motion.div
-              key={cat.title}
-              role="group"
-              aria-label={cat.title}
-              tabIndex={0}
-              onFocus={(e)=>{ e.currentTarget.classList.add('ring-2','ring-blue-500/50','scale-[1.015]','shadow-xl'); }}
-              onBlur={(e)=>{ e.currentTarget.classList.remove('ring-2','ring-blue-500/50','scale-[1.015]','shadow-xl'); }}
-              className="relative bg-white/80 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg p-4 sm:p-5 flex flex-col items-start hover:shadow-xl transition-all duration-300 cursor-pointer backdrop-blur outline-none will-change-transform focus:shadow-xl"
-              style={{ transformStyle: 'preserve-3d' }}
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 28, delay: idx * 0.07 }}
-              onMouseMove={(e)=>{ if(window.innerWidth >= 640) handleMove(e); }}
-              onMouseLeave={handleLeave}
-            >
-              <div className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-gradient-to-r from-blue-500/70 via-sky-400/70 to-cyan-400/70 dark:from-blue-400/60 dark:via-sky-300/60 dark:to-cyan-300/60 opacity-60 group-hover:opacity-100 transition-opacity"></div>
-              <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
-                <Icon />
-                <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-zinc-100 tracking-tight">{cat.title}</span>
-              </div>
-              <motion.div
-                className="flex flex-wrap gap-1.5 sm:gap-2 mt-1.5 sm:mt-2"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.4 }}
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } }
-                }}
+            <motion.div key={cat.title} className={`relative rounded-2xl p-[1px] bg-gradient-to-br ${acc.from} ${acc.to} dark:from-transparent dark:to-transparent transition-all duration-300 group hover:brightness-105`}>
+              <button
+                type="button"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                aria-controls={`skills-list-${idx}`}
+                onClick={() => toggleCard(cat.title)}
+                className={`w-full flex items-center gap-2.5 px-4 py-4 sm:py-5 rounded-[0.95rem] border border-blue-100/80 dark:border-zinc-800 bg-gradient-to-br from-blue-50 to-white dark:from-zinc-900 dark:to-zinc-900 shadow-md hover:shadow-xl focus:ring-2 ${acc.ring} transition-all duration-300 cursor-pointer outline-none focus:outline-none will-change-transform ring-offset-1 ring-offset-white dark:ring-offset-zinc-900`}
+                style={{ userSelect: 'none' }}
               >
-                {cat.items.map((item, i) => (
-                  <motion.span
-                    key={i}
-                    variants={{
-                      hidden: { opacity: 0, y: 10, scale: 0.9, filter: 'blur(4px)' },
-                      visible: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { type: 'spring', stiffness: 380, damping: 22 } }
-                    }}
-                    whileHover={{ scale: 1.06 }}
-                    whileTap={{ scale: 0.92 }}
-                    className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-medium bg-gradient-to-br from-zinc-100/70 to-white/60 dark:from-zinc-800/60 dark:to-zinc-800/30 border border-zinc-200/70 dark:border-zinc-700/60 text-gray-700 dark:text-zinc-200 shadow-sm hover:shadow transition-colors"
+                <span className={`inline-block w-2.5 h-2.5 rounded-full shadow-sm ${acc.dot}`} aria-hidden />
+                <Icon />
+                <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-zinc-100 tracking-tight flex-1 text-left">{cat.title}</span>
+                <motion.span
+                  animate={{ rotate: isOpen ? 90 : 0 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                  className="ml-2 text-blue-600 dark:text-blue-400"
+                  aria-hidden
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={`skills-list-${idx}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.32, ease: 'easeInOut' }}
+                    className="overflow-hidden px-4 pb-4"
                   >
-                    {item}
-                  </motion.span>
-                ))}
-              </motion.div>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2">
+                      {cat.items.map((item, i) => (
+                        <span
+                          key={i}
+                          className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11.5px] sm:text-[12.5px] font-medium bg-gradient-to-br from-zinc-50 to-white dark:from-zinc-800/60 dark:to-zinc-800/30 border border-zinc-200/80 dark:border-zinc-700/60 text-gray-700 dark:text-zinc-200 shadow-sm hover:shadow transition-colors inline-flex items-center"
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${acc.dot} mr-1.5 shrink-0 inline-block`} aria-hidden />
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           );
         })}

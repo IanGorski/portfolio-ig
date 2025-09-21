@@ -10,43 +10,9 @@ interface LogoIGVariantsProps {
     className?: string;
 }
 
-/*
-    Variantes implementadas:
-    - block (Primary / Geometric Block)
-    - rounded (Secondary / Rounded Capsule)
-    - mono (Accent / Mono-Line Monogram)
-    - ornamental (Signature / Ornamental Refinada) -> reutiliza la versión actual de LogoAnimated de forma simplificada
-    - minimal (Minimal Line / Favicon)
-    Convenio geométrico base:
-    viewBox 0 0 120 120
-    Centro G: (62,60)  (desplazamos a y=60 para dar respiro arriba)
-    Radio exterior G: 36
-    Gap derecha: ~40° (ángulos 320° -> 40°)
-    Barra interna: longitud ≈ 38% diámetro = 27.4, y = top + 0.52*diam ≈ (60-36)+0.52*72 = 24 + 37.4 = 61.4
-    I ancho ≈ 0.28*diam = 20 (para variantes rellenas); en mono/minimal se usa stroke.
-*/
 
-// Coordenadas calculadas para el arco de la G (gap derecha):
-// startAngle = 320°, endAngle = 40° (recorremos gran arco CCW). Precomputadas:
-const G_ARC_START = {
-    x: 62 + 36 * Math.cos((320 * Math.PI) / 180),
-    y: 60 + 36 * Math.sin((320 * Math.PI) / 180),
-}; // superior derecha
-const G_ARC_END = {
-    x: 62 + 36 * Math.cos((40 * Math.PI) / 180),
-    y: 60 + 36 * Math.sin((40 * Math.PI) / 180),
-}; // inferior derecha
 
-// Path para arco grande (280° aprox)
-const G_ARC_PATH = `M${G_ARC_START.x.toFixed(2)} ${G_ARC_START.y.toFixed(
-    2
-)} A36 36 0 1 1 ${G_ARC_END.x.toFixed(2)} ${G_ARC_END.y.toFixed(2)}`;
 
-// Barra interna
-const BAR_Y = 61.4;
-const BAR_END_X = 62 + 36 - 6; // margen 6
-const BAR_LEN = 27.4;
-const BAR_START_X = BAR_END_X - BAR_LEN; // ~64.6
 
 export const LogoIGVariants: React.FC<LogoIGVariantsProps> = ({
     variant = "block",
@@ -93,24 +59,6 @@ export const LogoIGVariants: React.FC<LogoIGVariantsProps> = ({
             <mask id="g-block-mask" maskUnits="userSpaceOnUse">
                 {/* Bloque de la G (anillo) */}
                 <rect x="0" y="0" width="120" height="120" fill="black" />
-                {/* Dibujamos el anillo con stroke grueso blanco para máscara */}
-                <path
-                    d={G_ARC_PATH}
-                    stroke="white"
-                    strokeWidth={14}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                />
-                {/* Barra interna */}
-                <rect
-                    x={BAR_START_X}
-                    y={BAR_Y - 7}
-                    width={BAR_LEN}
-                    height={14}
-                    rx={2}
-                    fill="white"
-                />
             </mask>
             <mask id="g-negative-mask" maskUnits="userSpaceOnUse">
                 <rect x="0" y="0" width="120" height="120" fill="white" />
@@ -272,17 +220,6 @@ export const LogoIGVariants: React.FC<LogoIGVariantsProps> = ({
     );
 };
 
-// Estilo dinámico: aplicamos tamaño vía attribute selector (al cargar en cliente)
-if (typeof document !== "undefined") {
-    const styleId = "logo-ig-variants-dynamic";
-    if (!document.getElementById(styleId)) {
-        const s = document.createElement("style");
-        s.id = styleId;
-        s.textContent = `
-      .logo-ig-var[data-size] { width: attr(data-size px); height: attr(data-size px); }
-    `;
-        document.head.appendChild(s);
-    }
-}
+
 
 export default LogoIGVariants;

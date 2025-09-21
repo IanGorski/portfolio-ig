@@ -41,8 +41,6 @@ Este es mi portfolio personal, desarrollado con Next.js y animaciones avanzadas.
 
 ## 🗂 Estructura del proyecto
 
-La siguiente es la estructura actual del repositorio con los archivos y carpetas más relevantes:
-
 ```
 portfolio-ig/
 ├─ app/
@@ -51,35 +49,40 @@ portfolio-ig/
 │  └─ globals.css          # Estilos globales y utilidades (Tailwind + reglas custom)
 ├─ public/
 │  ├─ videos/
-│  │  └─ landing-auth.mp4  # Demo video usado en la galería
-├  │  └─ gestor-postulaciones-tareas.mp4 # Otro video demo
+│  │  ├─ landing-auth.mp4
+│  │  └─ gestor-postulaciones-tareas.mp4
 ├─ src/
-│  ├─ components/          # Componentes UI reutilizables
+│  ├─ components/
 │  │  ├─ AnimatedGradientBackground.tsx
 │  │  ├─ BackgroundDecor.tsx
 │  │  ├─ CanvasParticles.tsx
-│  │  ├─ Hero.tsx
-│  │  ├─ Sections.tsx
-│  │  ├─ ProjectsGallery.tsx
-│  │  ├─ Scene3DThree.tsx   # Versión Three.js pura para la escena 3D
-│  │  ├─ Scene3D.tsx        # Versión react-three/fiber (no siempre usada)
-│  │  ├─ Footer.tsx
-│  │  ├─ NavBar.tsx
 │  │  ├─ ContactModal.tsx
-│  │  └─ styles/            # CSS Modules por componente
+│  │  ├─ Footer.tsx
+│  │  ├─ GPreview.tsx
+│  │  ├─ Hero.tsx
+│  │  ├─ LogoAnimated.tsx
+│  │  ├─ LogoIGVariants.tsx
+│  │  ├─ NavBar.tsx
+│  │  ├─ ProjectsGallery.tsx
+│  │  ├─ Scene3D.tsx
+│  │  ├─ Scene3DThree.tsx
+│  │  ├─ SectionHeading.tsx
+│  │  ├─ Sections.tsx
+│  │  └─ SpringDemo.tsx
 │  ├─ context/
 │  │  ├─ LanguageContext.tsx
 │  │  └─ ThemeContext.tsx
 │  └─ data/
-│     └─ projects.ts       # Datos de proyectos (títulos, descripciones, videos, links)
-├─ src/data/projects.ts    # listado de proyectos usado por la galería
+│     └─ projects.ts
 ├─ package.json
 ├─ tsconfig.json
 ├─ tailwind.config.mjs
 ├─ postcss.config.mjs
-├─ next.config.ts
+├─ next.config.js
 ├─ eslint.config.mjs
-└─ README.md
+├─ .gitignore
+├─ README.md
+└─ .next/
 ```
 
 ---

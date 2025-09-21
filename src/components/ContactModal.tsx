@@ -44,7 +44,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                 <button onClick={onClose} className={styles.closeBtn} aria-label="Cerrar">×</button>
                 <h2 className={styles.title}>Contacto</h2>
                 {sent ? (
-                    <div style={{ color: '#22c55e', textAlign: 'center', padding: '1rem 0' }}>
+                    <div className={styles.success}>
                         ¡Mensaje enviado! Pronto te responderé.
                     </div>
                 ) : (

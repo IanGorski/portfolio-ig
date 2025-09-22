@@ -43,7 +43,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   delayChildren,
   stagger,
   badge,
-  align = 'left' // Limpieza: eliminados comentarios innecesarios
+  align = 'left'
 }) => {
   const Tag: React.ElementType = tag;
 

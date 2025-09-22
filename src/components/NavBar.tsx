@@ -9,15 +9,15 @@ const sections = {
   es: [
     { id: "hero", label: "Inicio" },
     { id: "about", label: "Sobre mí" },
-    { id: "skills", label: "Habilidades" },
     { id: "projects", label: "Proyectos" },
+    { id: "skills", label: "Habilidades" },
     { id: "contacto", label: "Contacto" }
   ],
   en: [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
     { id: "projects", label: "Projects" },
+    { id: "skills", label: "Skills" },
     { id: "contacto", label: "Contact" }
   ]
 };

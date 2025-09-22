@@ -192,8 +192,8 @@ function SkillsSection() {
             <motion.div key={cat.title} className={`relative rounded-2xl p-[1px] bg-gradient-to-br ${acc.from} ${acc.to} dark:from-transparent dark:to-transparent transition-all duration-300 group hover:brightness-105`}>
               <button
                 type="button"
-                aria-expanded={isOpen ? "true" : "false"}
-                aria-controls={"skills-list-" + idx}
+                aria-expanded={isOpen ? 'true' : 'false'} // Usar cadenas explícitas para 'aria-expanded'
+                aria-controls={`skills-list-${idx}`} // Validar que el ID sea único y válido
                 onClick={() => toggleCard(cat.title)}
                 className={`w-full flex items-center gap-2.5 px-4 py-4 sm:py-5 rounded-[0.95rem] border border-blue-100/80 dark:border-zinc-800 bg-gradient-to-br from-blue-50 to-white dark:from-zinc-900 dark:to-zinc-900 shadow-md hover:shadow-xl focus:ring-2 ${acc.ring} transition-all duration-300 cursor-pointer outline-none focus:outline-none will-change-transform ring-offset-1 ring-offset-white dark:ring-offset-zinc-900`}
                 style={{ userSelect: 'none' }}

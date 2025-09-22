@@ -27,7 +27,7 @@ export default function CanvasParticles() {
     resize();
     window.addEventListener('resize', resize);
 
-  // Limpieza: inicialización de partículas
+    // init particles (menos partículas en móvil o DPR alto)
     const dpr = window.devicePixelRatio || 1;
     const small = window.innerWidth < 380;
     const count = Math.max(40, Math.round(BASE_PARTICLES * (small ? 0.6 : 1) * (dpr > 2 ? 0.7 : 1)));
@@ -46,14 +46,14 @@ export default function CanvasParticles() {
       ctx.lineWidth = 0.6;
       const particles = particlesRef.current;
 
-  // Limpieza: actualización de posición de partículas
+      // Actualiza la posición de cada partícula según su velocidad
       for (const p of particles) {
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0) p.x = canvas.width; else if (p.x > canvas.width) p.x = 0;
         if (p.y < 0) p.y = canvas.height; else if (p.y > canvas.height) p.y = 0;
       }
 
-  // Limpieza: conexiones entre partículas
+      // conexiones entre partículas
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i], b = particles[j];
@@ -68,7 +68,7 @@ export default function CanvasParticles() {
         }
       }
 
-  // Limpieza: atracción del mouse
+      // atracción del mouse
       if (mouse.current.active) {
         for (const p of particles) {
           const dx = mouse.current.x - p.x;
@@ -81,7 +81,7 @@ export default function CanvasParticles() {
         }
       }
 
-  // Limpieza: renderizado de partículas
+      // dibuja las partículas
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);

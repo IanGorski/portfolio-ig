@@ -25,7 +25,7 @@ export default function LogoAnimated(){
 
   return (
     <div className={styles.container}>
-      {/* Animación secuencial I -> G -> unión, viewBox ampliado y centrado */}
+  {/* Limpieza: eliminado comentario de animación de prueba */}
       <svg
         viewBox="0 0 110 110"
         fill="none"

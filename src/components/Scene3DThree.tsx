@@ -45,11 +45,11 @@ export default function Scene3DThree(){
     mesh.receiveShadow = true;
     scene.add(mesh);
 
-    // Simple fake contact shadow via plane with gradient texture
+      // Sombra de contacto con textura SVG minimalista
     const planeGeo = new THREE.PlaneGeometry(8,8);
     const shadowTex = new THREE.TextureLoader().load(
       // Tiny radial gradient encoded as data URL (keeps it self‑contained)
-      'data:image/svg+xml;utf8,' +
+        'data:image/svg+xml;utf8,' +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
            <defs>
@@ -69,13 +69,13 @@ export default function Scene3DThree(){
     scene.add(plane);
 
     // Controls
-    const controls = new OrbitControls(camera, renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
     controls.minDistance = 3;
     controls.maxDistance = 10;
 
     // Resize
-    const onResize = () => {
+      const onResize = () => {
       if(!container) return;
       const { clientWidth, clientHeight } = container;
       renderer.setSize(clientWidth, clientHeight);
@@ -86,7 +86,7 @@ export default function Scene3DThree(){
     ro.observe(container);
 
     // Animation
-    let raf = 0;
+      let raf = 0;
     const clock = new THREE.Clock();
     const animate = () => {
       raf = requestAnimationFrame(animate);

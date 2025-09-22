@@ -1,3 +1,6 @@
+"use client";
+import React, { useState, } from "react";
+
 import Hero from '@/components/Hero';
 import Sections from '@/components/Sections';
 import SpringDemo from '@/components/SpringDemo';

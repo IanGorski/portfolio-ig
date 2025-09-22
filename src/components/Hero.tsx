@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const Hero = () => {
   const { language } = useLanguage();
+  // Limpieza: eliminados comentarios innecesarios
   const title = language === 'es'
     ? 'Hola, soy Ian Gorski'
     : 'Hi, I am Ian Gorski';

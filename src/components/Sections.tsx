@@ -217,7 +217,7 @@ function SkillsSection() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.32, ease: 'easeInOut' }}
+                    transition={{ duration: 0.04, ease: 'easeInOut' }}
                     className="overflow-hidden px-4 pb-4"
                   >
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2">

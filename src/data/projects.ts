@@ -79,5 +79,25 @@ export const projects: Project[] = [
       'Lucide React',
       'CSS Custom Properties'
     ]
+  },
+  {
+    id: 'stock-productos-gatito',
+    title: 'Stock Productos Gatito',
+    descriptionEs: 'Aplicación web para gestión de inventario: productos y categorías, dashboard con métricas (stock total, bajos, sin stock), gráfico circular por categoría, CRUD completo, filtros dinámicos, modo oscuro persistente e importación / exportación CSV con reconstrucción de categorías.',
+    descriptionEn: 'Inventory management web app: products & categories, dashboard with KPIs (total, low & missing stock), pie chart by category, full CRUD, dynamic filters, persistent dark mode and CSV import/export with category reconstruction.',
+    repoUrl: 'https://github.com/IanGorski/Proyecto_stock_productos_gatito',
+    videoUrl: '/videos/stock-gatito.mp4', // TODO: Reemplazar si agregas un video demo real
+    posterUrl: '/videos/stock-gatito-poster.jpg', // TODO: Reemplazar con un poster (thumbnail) real
+    deployUrl: 'https://proyecto-stock-productos-gatito.vercel.app/',
+    techs: [
+      'React 19',
+      'Vite 7',
+      'MUI + Emotion',
+      'Recharts',
+      'LocalStorage',
+      'CSV Import/Export',
+      'Dark Mode',
+      'Responsive'
+    ]
   }
 ];

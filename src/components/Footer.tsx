@@ -23,7 +23,7 @@ export default function Footer() {
     const LINKS = {
         email: 'gorskiandev@gmail.com',
         github: 'https://github.com/IanGorski',
-        linkedin: 'https://www.linkedin.com/',
+        linkedin: 'https://www.linkedin.com/in/ian-gorski/',
         instagram: 'https://www.instagram.com/resistirseguir'
     } as const;
     const [modalOpen, setModalOpen] = useState(false);

@@ -76,8 +76,16 @@ function SkillsSection() {
       { title: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS'] },
       { title: 'Frameworks', items: ['React', 'Next.js', 'Express', 'Node.js', 'Material-UI', 'Electron'] },
       { title: 'Testing', items: ['Pruebas automatizadas', 'Validación avanzada'] },
-      { title: 'Bases de datos', items: ['(Completar)'] },
-      { title: 'Trabajo en equipo', items: ['(Completar)'] },
+  { title: 'Bases de datos', items: [] },
+      { title: 'Trabajo en equipo', items: [
+        'Comunicación efectiva y escucha activa',
+        'Colaboración en equipos multidisciplinarios',
+        'Uso de Git y GitHub para trabajo colaborativo',
+        'Metodologías ágiles (Scrum, Kanban)',
+        'Resolución de conflictos y feedback constructivo',
+        'Documentación compartida (Notion, Google Docs)',
+        'Pair programming y code reviews'
+      ] },
       { title: 'Metodologías', items: ['Desarrollo incremental', 'Documentación', 'Buenas prácticas'] },
       { title: 'Otros', items: ['Diseño de interfaces', 'Animaciones', 'Gestión de sesión', 'Autenticación robusta'] },
       {
@@ -107,8 +115,16 @@ function SkillsSection() {
       { title: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS'] },
       { title: 'Frameworks', items: ['React', 'Next.js', 'Express', 'Node.js', 'Material-UI', 'Electron'] },
       { title: 'Testing', items: ['Automated tests', 'Advanced validation'] },
-      { title: 'Databases', items: ['(To complete)'] },
-      { title: 'Teamwork', items: ['(To complete)'] },
+  { title: 'Databases', items: [] },
+      { title: 'Teamwork', items: [
+        'Effective communication and active listening',
+        'Collaboration in multidisciplinary teams',
+        'Git & GitHub for collaborative work',
+        'Agile methodologies (Scrum, Kanban)',
+        'Conflict resolution and constructive feedback',
+        'Shared documentation (Notion, Google Docs)',
+        'Pair programming and code reviews'
+      ] },
       { title: 'Methodologies', items: ['Incremental development', 'Documentation', 'Best practices'] },
       { title: 'Other', items: ['Interface design', 'Animations', 'Session management', 'Robust authentication'] },
       {
@@ -192,8 +208,8 @@ function SkillsSection() {
             <motion.div key={cat.title} className={`relative rounded-2xl p-[1px] bg-gradient-to-br ${acc.from} ${acc.to} dark:from-transparent dark:to-transparent transition-all duration-300 group hover:brightness-105`}>
               <button
                 type="button"
-                aria-expanded={isOpen ? 'true' : 'false'} // Usar cadenas explícitas para 'aria-expanded'
-                aria-controls={`skills-list-${idx}`} // Validar que el ID sea único y válido
+                aria-expanded={isOpen ? true : false}
+                aria-controls={`skills-list-${idx}`}
                 onClick={() => toggleCard(cat.title)}
                 className={`w-full flex items-center gap-2.5 px-4 py-4 sm:py-5 rounded-[0.95rem] border border-blue-100/80 dark:border-zinc-800 bg-gradient-to-br from-blue-50 to-white dark:from-zinc-900 dark:to-zinc-900 shadow-md hover:shadow-xl focus:ring-2 ${acc.ring} transition-all duration-300 cursor-pointer outline-none focus:outline-none will-change-transform ring-offset-1 ring-offset-white dark:ring-offset-zinc-900`}
                 style={{ userSelect: 'none' }}

@@ -36,15 +36,15 @@ import ProjectsGallery from './ProjectsGallery';
 
 function PresentationSection() {
   const { language } = useLanguage();
-  const title = language === 'es' ? 'Presentación' : 'Presentation';
+  const title = language === 'es' ? 'Sobre mí' : 'About me';
   const text = language === 'es'
-    ? 'Hola, soy Ian Gorski. Me especializo en el desarrollo web moderno y multiplataforma, aplicando tecnologías avanzadas como React, TypeScript, Vite, Electron y Material UI. Disfruto crear interfaces intuitivas, optimizar la experiencia de usuario y construir soluciones robustas con buenas prácticas y arquitectura escalable.'
-    : "Hi, I'm Ian Gorski. I specialize in modern and cross-platform web development, applying advanced technologies like React, TypeScript, Vite, Electron and Material UI. I enjoy creating intuitive interfaces, optimizing user experience and building robust solutions with best practices and scalable architecture.";
+    ? 'Desarrollador full stack con experiencia en JavaScript, TypeScript, React y Node.js. Me apasiona construir interfaces claras, experiencias intuitivas y soluciones escalables aplicando buenas prácticas y tecnologías modernas.'
+    : 'Full stack developer experienced in JavaScript, TypeScript, React, and Node.js. I love building clean interfaces, intuitive experiences, and scalable solutions using best practices and modern technologies.';
   return (
     <section id="presentacion" className="section pt-10">
-  <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
-  <motion.p
-  className="mb-6 text-lg leading-normal font-normal dark:font-normal text-[color:var(--foreground)] max-w-none mix-blend-normal relative z-10"
+      <h2 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h2>
+      <motion.p
+        className="mb-6 text-lg leading-normal font-normal dark:font-normal text-[color:var(--foreground)] max-w-none mix-blend-normal relative z-10"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.7 }}

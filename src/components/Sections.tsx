@@ -259,6 +259,8 @@ function SkillsSection() {
 }
 
 
+import Certificaciones from './Certificaciones';
+
 export default function Sections() {
   return (
     <>
@@ -270,6 +272,7 @@ export default function Sections() {
       </section>
       <ProjectsGallery />
       <SkillsSection />
+      <Certificaciones />
     </>
   );
 }

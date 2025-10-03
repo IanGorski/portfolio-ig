@@ -73,7 +73,7 @@ function SkillsSection() {
   const title = language === 'es' ? 'Habilidades' : 'Skills';
   const categories = language === 'es'
     ? [
-      { title: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS'] },
+      { title: 'Lenguajes', items: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python'] },
       { title: 'Frameworks', items: ['React', 'Next.js', 'Express', 'Node.js', 'Material-UI', 'Electron'] },
       { title: 'Testing', items: ['Pruebas automatizadas', 'Validación avanzada'] },
   { title: 'Bases de datos', items: [] },

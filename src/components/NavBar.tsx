@@ -11,6 +11,7 @@ const sections = {
     { id: "about", label: "Sobre mí" },
     { id: "projects", label: "Proyectos" },
     { id: "skills", label: "Habilidades" },
+    { id: "certificaciones", label: "Certificaciones" },
     { id: "contacto", label: "Contacto" }
   ],
   en: [
@@ -18,6 +19,7 @@ const sections = {
     { id: "about", label: "About" },
     { id: "projects", label: "Projects" },
     { id: "skills", label: "Skills" },
+    { id: "certificaciones", label: "Certificates" },
     { id: "contacto", label: "Contact" }
   ]
 };

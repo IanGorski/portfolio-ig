@@ -1,1 +1,8 @@
-.canvas{position:fixed;inset:0;z-index:-10;opacity:.18;-webkit-mask-image:radial-gradient(circle at center,rgba(0,0,0,.94),rgba(0,0,0,.38));mask-image:radial-gradient(circle at center,rgba(0,0,0,.94),rgba(0,0,0,.38))}
+.canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    opacity: .18;
+    -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, .94), rgba(0, 0, 0, .38));
+    mask-image: radial-gradient(circle at center, rgba(0, 0, 0, .94), rgba(0, 0, 0, .38))
+}

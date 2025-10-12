@@ -11,8 +11,8 @@ export default function Certificaciones() {
         ? 'Certificado validado en blockchain: Desarrollo Web Front-end Developer.'
         : 'Blockchain-validated certificate: Front-end Web Development.';
     const verifyText = language === 'es' ? 'Verificar' : 'Verify';
-    // Si tienes un enlace de verificación, reemplaza la URL abajo:
-    const verifyUrl = null; // ejemplo: "https://blockchain-cert.com/verify/123"
+    // Reemplazar la URL abajo si hay enlace de verificación:
+    const verifyUrl = null; // ejemplo: "https://blockchain-cert.com/xxxxx/xxx"
 
     // Estado para desplegar/cerrar
     const [open, setOpen] = useState(false);

@@ -8,10 +8,6 @@ interface AnimatedGradientBackgroundProps {
     blur?: number; // blur opcional para suavizar
 }
 
-/**
- * Capa de gradiente animado de muy bajo ruido visual.
- * Usa múltiples radial-gradient superpuestos y un keyframe lento.
- */
 export const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
     className,
     speedSeconds = 75,

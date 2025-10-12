@@ -1,18 +1,23 @@
 .certSection {
   @apply section py-10 xxs:py-8;
 }
+
 .certContainer {
   @apply flex flex-col md:flex-row items-center gap-6 md:gap-10 bg-gradient-to-br from-blue-50 to-white dark:from-zinc-900 dark:to-zinc-900 rounded-2xl p-5 md:p-8 shadow-md;
 }
+
 .certImageWrap {
   @apply flex-shrink-0 rounded-xl overflow-hidden shadow-lg border border-blue-100 dark:border-zinc-800 bg-white dark:bg-zinc-900;
 }
+
 .certImage {
   @apply w-[360px] h-[260px] object-contain rounded-xl;
 }
+
 .certInfo {
   @apply flex-1 flex flex-col items-start justify-center;
 }
+
 .verifyBtn {
   @apply mt-2 px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold shadow hover:bg-blue-700 transition-colors duration-150;
 }

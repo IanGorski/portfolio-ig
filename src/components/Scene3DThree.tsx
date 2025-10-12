@@ -3,17 +3,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-export default function Scene3DThree(){
+export default function Scene3DThree() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [showHint, setShowHint] = useState(true);
 
-  useEffect(()=>{
+  useEffect(() => {
     const container = containerRef.current;
-    if(!container) return;
+    if (!container) return;
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio ?? 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;
@@ -22,17 +22,17 @@ export default function Scene3DThree(){
     // Scene & Camera
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(4,3,5);
+    camera.position.set(4, 3, 5);
 
     // Lights
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
     const dir = new THREE.DirectionalLight(0xffffff, 1);
-    dir.position.set(5,8,4);
+    dir.position.set(5, 8, 4);
     dir.castShadow = true;
-    dir.shadow.mapSize.set(1024,1024);
+    dir.shadow.mapSize.set(1024, 1024);
     scene.add(dir);
     const spot = new THREE.SpotLight(0xffffff, 0.5);
-    spot.position.set(-6,6,-4);
+    spot.position.set(-6, 6, -4);
     spot.angle = 0.5;
     spot.penumbra = 0.6;
     scene.add(spot);
@@ -45,11 +45,10 @@ export default function Scene3DThree(){
     mesh.receiveShadow = true;
     scene.add(mesh);
 
-      // Sombra de contacto con textura SVG minimalista
-    const planeGeo = new THREE.PlaneGeometry(8,8);
+    // Sombra de contacto con textura SVG minimalista
+    const planeGeo = new THREE.PlaneGeometry(8, 8);
     const shadowTex = new THREE.TextureLoader().load(
-      // Tiny radial gradient encoded as data URL (keeps it self‑contained)
-        'data:image/svg+xml;utf8,' +
+      'data:image/svg+xml;utf8,' +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
            <defs>
@@ -64,19 +63,19 @@ export default function Scene3DThree(){
     shadowTex.colorSpace = THREE.SRGBColorSpace;
     const planeMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true });
     const plane = new THREE.Mesh(planeGeo, planeMat);
-    plane.rotation.x = -Math.PI/2;
+    plane.rotation.x = -Math.PI / 2;
     plane.position.y = -1.4;
     scene.add(plane);
 
     // Controls
-      const controls = new OrbitControls(camera, renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
     controls.minDistance = 3;
     controls.maxDistance = 10;
 
     // Resize
-      const onResize = () => {
-      if(!container) return;
+    const onResize = () => {
+      if (!container) return;
       const { clientWidth, clientHeight } = container;
       renderer.setSize(clientWidth, clientHeight);
       camera.aspect = clientWidth / clientHeight;
@@ -86,12 +85,12 @@ export default function Scene3DThree(){
     ro.observe(container);
 
     // Animation
-      let raf = 0;
+    let raf = 0;
     const clock = new THREE.Clock();
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const delta = clock.getDelta();
-      if(!paused){
+      if (!paused) {
         mesh.rotation.x += delta * 0.3;
         mesh.rotation.y += delta * 0.45;
       }
@@ -111,16 +110,16 @@ export default function Scene3DThree(){
       renderer.domElement?.remove();
     };
     return cleanup;
-  },[paused]);
+  }, [paused]);
 
-  useEffect(()=>{
-    const id = setTimeout(()=> setShowHint(false), 4000);
-    return ()=> clearTimeout(id);
-  },[]);
+  useEffect(() => {
+    const id = setTimeout(() => setShowHint(false), 4000);
+    return () => clearTimeout(id);
+  }, []);
 
   return (
     <div ref={containerRef} className="w-full relative group h-[52vh] xxs:h-[48vh] min-h-[360px] xxs:min-h-[320px] md:min-h-[420px] max-h-[560px]"
-      onPointerDown={()=> setShowHint(false)}
+      onPointerDown={() => setShowHint(false)}
     >
       {/* Decor capa */}
       <div className="pointer-events-none absolute inset-0 rounded-xl overflow-hidden">
@@ -136,7 +135,7 @@ export default function Scene3DThree(){
           </div>
         )}
         <button
-          onClick={()=> setPaused(p=>!p)}
+          onClick={() => setPaused(p => !p)}
           className="h-7 w-7 flex items-center justify-center rounded-md bg-white/70 dark:bg-zinc-800/60 backdrop-blur border border-white/50 dark:border-white/10 text-gray-700 dark:text-zinc-200 text-xs font-medium hover:bg-blue-100 dark:hover:bg-zinc-700 transition-colors shadow-sm"
           aria-label={paused ? 'Reanudar rotación' : 'Pausar rotación'}
         >

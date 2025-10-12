@@ -1,7 +1,7 @@
 "use client";
 import dynamic from 'next/dynamic';
 import React from 'react';
-// Carga perezosa de la escena 3D (versión Three.js pura) para evitar conflictos de reconciler
+// Carga de la escena 3D (versión Three.js pura) para evitar conflictos de reconciler
 const Scene3DLazy = dynamic(() => import('@/components/Scene3DThree'), {
   ssr: false,
   loading: () => (
@@ -150,7 +150,6 @@ function SkillsSection() {
         ]
       }
     ];
-  // Eliminados estados y variables no utilizados
   // Estado para controlar qué tarjetas están abiertas
   const [openCards, setOpenCards] = useState<Record<string, boolean>>({});
 

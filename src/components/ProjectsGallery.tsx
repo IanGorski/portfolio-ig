@@ -17,7 +17,6 @@ export default function ProjectsGallery() {
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p, idx) => {
-          // Puedes personalizar el color/acento por proyecto si lo deseas
           // Nuevo degradado para light mode: azul claro a gris
           const accent = {
             ring: 'ring-blue-400/60',
